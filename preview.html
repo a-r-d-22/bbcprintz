@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B.B.C PRINTZ - Fiapre's #1 Printing Press</title>
+<link rel="icon" type="image/png" href="wp-content/themes/bbcprintz/assets/img/logo-circle.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --bbc-blue:        #0033A0;
+  --bbc-blue-light:  #1a5cc8;
+  --bbc-blue-dark:   #002070;
+  --bbc-red:         #E31B23;
+  --bbc-red-light:   #ff3b3b;
+  --bbc-red-dark:    #b81118;
+  --bbc-navy:        #1A1A2E;
+  --bbc-navy-light:  #2d2d4a;
+  --bbc-charcoal:    #333333;
+  --bbc-white:       #FFFFFF;
+  --bbc-off-white:   #F7F8FA;
+  --bbc-gray-100:    #f0f1f4;
+  --bbc-gray-200:    #e2e4e9;
+  --bbc-gray-300:    #c5c8d0;
+  --bbc-gray-500:    #6b7280;
+  --bbc-gray-700:    #374151;
+  --bbc-gradient-hero: linear-gradient(135deg, var(--bbc-navy) 0%, var(--bbc-blue-dark) 60%, var(--bbc-blue) 100%);
+  --bbc-gradient-cta:  linear-gradient(135deg, var(--bbc-red) 0%, var(--bbc-red-dark) 100%);
+  --bbc-gradient-card: linear-gradient(180deg, rgba(0,51,160,0.03) 0%, rgba(0,51,160,0) 100%);
+  --font-heading: 'Outfit', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --space-xs: 0.25rem; --space-sm: 0.5rem; --space-md: 1rem; --space-lg: 1.5rem;
+  --space-xl: 2rem; --space-2xl: 3rem; --space-3xl: 4rem; --space-4xl: 6rem;
+  --container-max: 1200px;
+  --header-height: 80px;
+  --topbar-height: 36px;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 9999px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.16);
+  --shadow-glow-blue: 0 0 20px rgba(0,51,160,0.3);
+  --shadow-glow-red: 0 0 20px rgba(227,27,35,0.3);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 250ms var(--ease-out);
+  --transition-slow: 400ms var(--ease-out);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-body); font-weight: 400; line-height: 1.7; color: var(--bbc-charcoal); background: var(--bbc-white); overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: var(--bbc-blue); transition: color var(--transition-fast); }
+a:hover { color: var(--bbc-red); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 700; line-height: 1.2; color: var(--bbc-navy); }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+h3 { font-size: clamp(1.2rem, 3vw, 1.6rem); }
+p { margin-bottom: var(--space-md); }
+.container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-lg); }
+.section-padding { padding: var(--space-4xl) 0; }
+.text-center { text-align: center; }
+.section-title { margin-bottom: var(--space-sm); }
+.section-subtitle { font-size: 1.1rem; color: var(--bbc-gray-500); margin-bottom: var(--space-2xl); max-width: 600px; margin-left: auto; margin-right: auto; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: 0.8rem 1.8rem; border: none; border-radius: var(--radius-full); font-family: var(--font-heading); font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all var(--transition-base); text-transform: uppercase; letter-spacing: 0.04em; position: relative; overflow: hidden; }
+.btn::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.15); transform: translateX(-105%); transition: transform var(--transition-base); }
+.btn:hover::after { transform: translateX(0); }
+.btn--primary { background: var(--bbc-gradient-cta); color: var(--bbc-white); box-shadow: var(--shadow-md); }
+.btn--primary:hover { color: var(--bbc-white); transform: translateY(-2px); box-shadow: var(--shadow-glow-red); }
+.btn--secondary { background: transparent; color: var(--bbc-white); border: 2px solid rgba(255,255,255,0.7); }
+.btn--secondary:hover { background: rgba(255,255,255,0.12); color: var(--bbc-white); border-color: var(--bbc-white); transform: translateY(-2px); }
+.btn--outline-blue { background: transparent; color: var(--bbc-blue); border: 2px solid var(--bbc-blue); }
+.btn--outline-blue:hover { background: var(--bbc-blue); color: var(--bbc-white); transform: translateY(-2px); box-shadow: var(--shadow-glow-blue); }
+
+/* Top Bar */
+.topbar { background: var(--bbc-navy); color: rgba(255,255,255,0.85); font-size: 0.82rem; height: var(--topbar-height); display: flex; align-items: center; }
+.topbar .container { display: flex; justify-content: space-between; align-items: center; }
+.topbar__info { display: flex; gap: var(--space-lg); align-items: center; }
+.topbar__item { display: flex; align-items: center; gap: 0.35rem; }
+.topbar__item svg { width: 14px; height: 14px; fill: var(--bbc-red); flex-shrink: 0; }
+.topbar__tagline { font-style: italic; color: rgba(255,255,255,0.6); }
+
+/* Header */
+.site-header { background: var(--bbc-white); height: var(--header-height); display: flex; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow-sm); transition: box-shadow var(--transition-base); }
+.site-header.scrolled { box-shadow: var(--shadow-md); }
+.site-header .container { display: flex; justify-content: space-between; align-items: center; }
+.site-logo { display: flex; align-items: center; }
+.site-logo img { height: 56px; width: auto; transition: transform var(--transition-base); }
+.site-logo:hover img { transform: scale(1.04); }
+.main-nav ul { list-style: none; display: flex; gap: var(--space-xs); align-items: center; }
+.main-nav a { display: block; padding: 0.55rem 1rem; color: var(--bbc-navy); font-family: var(--font-heading); font-weight: 600; font-size: 0.92rem; border-radius: var(--radius-md); transition: all var(--transition-fast); position: relative; }
+.main-nav a::after { content: ''; position: absolute; bottom: 4px; left: 50%; width: 0; height: 2px; background: var(--bbc-red); transform: translateX(-50%); transition: width var(--transition-base); border-radius: 2px; }
+.main-nav a:hover { color: var(--bbc-blue); }
+.main-nav a:hover::after { width: 60%; }
+.main-nav .active a { color: var(--bbc-blue); }
+.main-nav .active a::after { width: 60%; }
+.header-cta .btn { padding: 0.5rem 1.4rem; font-size: 0.85rem; }
+.mobile-toggle { display: none; background: none; border: none; cursor: pointer; width: 36px; height: 36px; position: relative; }
+.mobile-toggle span { display: block; width: 24px; height: 2px; background: var(--bbc-navy); position: absolute; left: 6px; transition: all var(--transition-fast); }
+.mobile-toggle span:nth-child(1) { top: 10px; }
+.mobile-toggle span:nth-child(2) { top: 17px; }
+.mobile-toggle span:nth-child(3) { top: 24px; }
+
+/* Hero */
+.hero { background: linear-gradient(135deg, rgba(26, 26, 46, 0.85) 0%, rgba(0, 32, 112, 0.8) 60%, rgba(0, 51, 160, 0.75) 100%), url('wp-content/themes/bbcprintz/assets/img/hero-bg.png') center/cover no-repeat; color: var(--bbc-white); padding: var(--space-4xl) 0; position: relative; overflow: hidden; min-height: 520px; display: flex; align-items: center; }
+.hero::before { content: ''; position: absolute; top: -60%; right: -20%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(227,27,35,0.15) 0%, transparent 70%); animation: heroPulse 6s ease-in-out infinite; }
+.hero::after { content: ''; position: absolute; bottom: -40%; left: -10%; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(0,51,160,0.2) 0%, transparent 70%); animation: heroPulse 8s ease-in-out infinite reverse; }
+@keyframes heroPulse { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.15); opacity: 0.8; } }
+.hero .hero-pattern { position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 20px); pointer-events: none; }
+.hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3xl); align-items: center; }
+.hero__content { animation: fadeInUp 0.8s var(--ease-out) both; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.hero__badge { display: inline-flex; align-items: center; gap: var(--space-sm); background: rgba(227,27,35,0.2); border: 1px solid rgba(227,27,35,0.3); padding: 0.35rem 1rem; border-radius: var(--radius-full); font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-lg); color: rgba(255,255,255,0.95); backdrop-filter: blur(4px); }
+.hero__badge svg { width: 14px; height: 14px; fill: var(--bbc-red-light); }
+.hero h1 { color: var(--bbc-white); margin-bottom: var(--space-lg); font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.15; }
+.hero h1 span { color: var(--bbc-red-light); }
+.hero__desc { font-size: 1.12rem; color: rgba(255,255,255,0.8); margin-bottom: var(--space-xl); max-width: 500px; line-height: 1.7; }
+.hero__actions { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+.hero__visual { display: flex; justify-content: center; align-items: center; animation: fadeInUp 0.8s var(--ease-out) 0.2s both; }
+.hero__logo-ring { position: relative; width: 320px; height: 320px; display: flex; align-items: center; justify-content: center; }
+.hero__logo-ring::before { content: ''; position: absolute; inset: 0; border: 2px solid rgba(255,255,255,0.1); border-radius: 50%; animation: spinSlow 20s linear infinite; }
+.hero__logo-ring::after { content: ''; position: absolute; inset: 20px; border: 1px dashed rgba(255,255,255,0.08); border-radius: 50%; animation: spinSlow 30s linear infinite reverse; }
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.hero__logo-ring img { width: 200px; height: auto; filter: drop-shadow(0 0 30px rgba(255,255,255,0.2)); border-radius: var(--radius-lg); background: var(--bbc-white); padding: var(--space-md); }
+
+/* Services */
+.services { background: var(--bbc-off-white); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-xl); }
+.service-card { background: var(--bbc-white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: all var(--transition-base); position: relative; }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--bbc-gradient-cta); transform: scaleX(0); transform-origin: left; transition: transform var(--transition-base); }
+.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-card__image { height: 220px; overflow: hidden; position: relative; }
+.service-card__image img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow); }
+.service-card:hover .service-card__image img { transform: scale(1.06); }
+.service-card__badge { position: absolute; top: var(--space-md); right: var(--space-md); background: var(--bbc-red); color: var(--bbc-white); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 700; }
+.service-card__body { padding: var(--space-lg); }
+.service-card__title { font-size: 1.2rem; margin-bottom: var(--space-sm); }
+.service-card__desc { font-size: 0.92rem; color: var(--bbc-gray-500); margin-bottom: var(--space-md); line-height: 1.6; }
+.service-card__price { font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem; color: var(--bbc-blue); }
+.service-card__price small { font-size: 0.75rem; font-weight: 400; color: var(--bbc-gray-500); }
+.service-card__footer { display: flex; justify-content: space-between; align-items: center; }
+
+/* Features */
+.features { background: var(--bbc-white); }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-xl); }
+.feature-card { text-align: center; padding: var(--space-2xl) var(--space-lg); border-radius: var(--radius-lg); background: var(--bbc-gradient-card); border: 1px solid var(--bbc-gray-200); transition: all var(--transition-base); }
+.feature-card:hover { border-color: var(--bbc-blue); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.feature-card__icon { width: 64px; height: 64px; border-radius: var(--radius-lg); background: var(--bbc-gradient-hero); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-lg); }
+.feature-card__icon svg { width: 28px; height: 28px; fill: var(--bbc-white); }
+.feature-card h3 { font-size: 1.1rem; margin-bottom: var(--space-sm); }
+.feature-card p { font-size: 0.9rem; color: var(--bbc-gray-500); margin-bottom: 0; }
+
+/* CTA */
+.cta-banner { background: var(--bbc-gradient-hero); color: var(--bbc-white); padding: var(--space-3xl) 0; text-align: center; position: relative; overflow: hidden; }
+.cta-banner::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 16px); }
+.cta-banner h2 { color: var(--bbc-white); margin-bottom: var(--space-md); position: relative; }
+.cta-banner p { font-size: 1.1rem; color: rgba(255,255,255,0.8); max-width: 560px; margin: 0 auto var(--space-xl); position: relative; }
+.cta-banner .btn { position: relative; }
+
+/* Location */
+.location { background: var(--bbc-off-white); }
+.location .container { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3xl); align-items: center; }
+.location__info h2 { margin-bottom: var(--space-lg); }
+.location__detail { display: flex; align-items: flex-start; gap: var(--space-md); margin-bottom: var(--space-lg); }
+.location__detail-icon { flex-shrink: 0; width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--bbc-blue); display: flex; align-items: center; justify-content: center; }
+.location__detail-icon svg { width: 20px; height: 20px; fill: var(--bbc-white); }
+.location__detail h4 { font-size: 0.95rem; margin-bottom: 0.15rem; }
+.location__detail p { font-size: 0.9rem; color: var(--bbc-gray-500); margin-bottom: 0; }
+.location__map { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4/3; background: var(--bbc-gray-200); }
+.location__map iframe { width: 100%; height: 100%; border: 0; }
+
+/* Footer */
+.site-footer { background: var(--bbc-navy); color: rgba(255,255,255,0.75); padding: var(--space-3xl) 0 0; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-2xl); margin-bottom: var(--space-2xl); }
+.footer-brand img { height: 50px; width: auto; margin-bottom: var(--space-md); border-radius: var(--radius-sm); background: white; padding: var(--space-xs); }
+.footer-brand p { font-size: 0.9rem; margin-bottom: var(--space-md); max-width: 280px; }
+.footer-col h4 { color: var(--bbc-white); font-size: 0.95rem; margin-bottom: var(--space-lg); position: relative; padding-bottom: var(--space-sm); }
+.footer-col h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 30px; height: 2px; background: var(--bbc-red); border-radius: 2px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: var(--space-sm); }
+.footer-col a { color: rgba(255,255,255,0.7); font-size: 0.9rem; transition: all var(--transition-fast); }
+.footer-col a:hover { color: var(--bbc-white); padding-left: 4px; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding: var(--space-lg) 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; }
+.footer-bottom a { color: var(--bbc-red-light); }
+
+/* Scroll animations */
+.animate-on-scroll { opacity: 0; transform: translateY(20px); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+.animate-on-scroll.animated { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 992px) {
+  .hero .container { grid-template-columns: 1fr; text-align: center; }
+  .hero__desc { margin-left: auto; margin-right: auto; }
+  .hero__actions { justify-content: center; }
+  .hero__visual { display: none; }
+  .location .container { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .topbar__tagline { display: none; }
+  .main-nav { display: none; }
+  .header-cta { display: none; }
+  .mobile-toggle { display: block; }
+  .main-nav.active { display: block; position: absolute; top: var(--header-height); left: 0; right: 0; background: var(--bbc-white); box-shadow: var(--shadow-lg); padding: var(--space-md); border-radius: 0 0 var(--radius-lg) var(--radius-lg); animation: slideDown 0.3s var(--ease-out); }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  .main-nav.active ul { flex-direction: column; }
+  .main-nav.active a { padding: 0.75rem var(--space-md); }
+  .services-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .footer-col h4::after { left: 50%; transform: translateX(-50%); }
+  .footer-bottom { flex-direction: column; gap: var(--space-sm); text-align: center; }
+}
+@media (max-width: 480px) {
+  .topbar__info { gap: var(--space-sm); font-size: 0.75rem; }
+  .hero { padding: var(--space-2xl) 0; min-height: auto; }
+  .hero h1 { font-size: 1.8rem; }
+  .hero__actions { flex-direction: column; align-items: center; }
+}
+
+/* ============================================================
+   PRICE CALCULATOR
+   ============================================================ */
+.price-calculator { background: var(--bbc-off-white); position: relative; overflow: hidden; }
+.price-calculator::before { content: ''; position: absolute; top: -120px; right: -120px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(0,51,160,0.06) 0%, transparent 70%); }
+.price-calculator::after { content: ''; position: absolute; bottom: -80px; left: -80px; width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle, rgba(227,27,35,0.05) 0%, transparent 70%); }
+
+.calc-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: start; position: relative; z-index: 1; }
+
+/* Calculator Card */
+.calc-card { background: var(--bbc-white); border-radius: var(--radius-xl); padding: var(--space-2xl); box-shadow: var(--shadow-lg); border: 1px solid var(--bbc-gray-200); }
+.calc-card__header { margin-bottom: var(--space-xl); }
+.calc-card__header h3 { font-size: 1.4rem; margin-bottom: var(--space-xs); }
+.calc-card__header p { font-size: 0.9rem; color: var(--bbc-gray-500); margin-bottom: 0; }
+
+/* Shape Toggle */
+.shape-toggle { display: flex; gap: var(--space-sm); margin-bottom: var(--space-xl); background: var(--bbc-gray-100); padding: 5px; border-radius: var(--radius-full); }
+.shape-toggle__btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: 0.65rem 1rem; border: none; background: transparent; border-radius: var(--radius-full); cursor: pointer; font-family: var(--font-heading); font-weight: 600; font-size: 0.88rem; color: var(--bbc-gray-500); transition: all var(--transition-base); }
+.shape-toggle__btn svg { width: 20px; height: 20px; fill: currentColor; transition: fill var(--transition-base); }
+.shape-toggle__btn.active { background: var(--bbc-white); color: var(--bbc-blue); box-shadow: var(--shadow-md); }
+.shape-toggle__btn:hover:not(.active) { color: var(--bbc-navy); }
+
+/* Product Type */
+.calc-field { margin-bottom: var(--space-lg); }
+.calc-field label { display: block; font-family: var(--font-heading); font-weight: 600; font-size: 0.88rem; color: var(--bbc-navy); margin-bottom: var(--space-sm); }
+.calc-field label .label-hint { font-weight: 400; color: var(--bbc-gray-500); font-size: 0.8rem; }
+.calc-select { width: 100%; padding: 0.75rem 1rem; border: 2px solid var(--bbc-gray-200); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 0.92rem; color: var(--bbc-charcoal); background: var(--bbc-white); cursor: pointer; transition: border-color var(--transition-fast); appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%236b7280'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; }
+.calc-select:focus { outline: none; border-color: var(--bbc-blue); box-shadow: 0 0 0 3px rgba(0,51,160,0.1); }
+
+/* Dimension Inputs */
+.dimensions-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+.dimensions-row.single { grid-template-columns: 1fr; }
+.calc-input-group { position: relative; }
+.calc-input { width: 100%; padding: 0.75rem 1rem; padding-right: 3rem; border: 2px solid var(--bbc-gray-200); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 0.92rem; color: var(--bbc-charcoal); transition: border-color var(--transition-fast); }
+.calc-input:focus { outline: none; border-color: var(--bbc-blue); box-shadow: 0 0 0 3px rgba(0,51,160,0.1); }
+.calc-input::placeholder { color: var(--bbc-gray-300); }
+.calc-input-unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.82rem; color: var(--bbc-gray-500); font-weight: 600; pointer-events: none; }
+
+/* Unit Toggle */
+.unit-toggle { display: flex; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+.unit-toggle__btn { padding: 0.4rem 0.9rem; border: 2px solid var(--bbc-gray-200); background: transparent; border-radius: var(--radius-full); cursor: pointer; font-family: var(--font-heading); font-weight: 600; font-size: 0.8rem; color: var(--bbc-gray-500); transition: all var(--transition-fast); }
+.unit-toggle__btn.active { border-color: var(--bbc-blue); color: var(--bbc-blue); background: rgba(0,51,160,0.05); }
+.unit-toggle__btn:hover:not(.active) { border-color: var(--bbc-gray-300); }
+
+/* Result Card */
+.result-card { background: var(--bbc-white); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--bbc-gray-200); }
+.result-card__header { background: var(--bbc-gradient-hero); padding: var(--space-xl) var(--space-2xl); color: var(--bbc-white); position: relative; overflow: hidden; }
+.result-card__header::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 16px); }
+.result-card__header h3 { color: var(--bbc-white); font-size: 1.2rem; margin-bottom: var(--space-xs); position: relative; }
+.result-card__header p { color: rgba(255,255,255,0.7); font-size: 0.88rem; margin-bottom: 0; position: relative; }
+.result-card__body { padding: var(--space-2xl); }
+
+/* Price Display */
+.price-display { text-align: center; padding: var(--space-xl) 0; }
+.price-display__label { font-size: 0.88rem; color: var(--bbc-gray-500); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: var(--space-sm); }
+.price-display__amount { font-family: var(--font-heading); font-weight: 800; font-size: 3.2rem; color: var(--bbc-blue); line-height: 1; margin-bottom: var(--space-xs); transition: all var(--transition-base); }
+.price-display__amount.updated { animation: pricePop 0.4s var(--ease-out); }
+@keyframes pricePop { 0% { transform: scale(0.85); opacity: 0.5; } 50% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+.price-display__currency { font-size: 1.2rem; font-weight: 600; }
+.price-display__note { font-size: 0.82rem; color: var(--bbc-gray-500); }
+
+/* Summary breakdown */
+.result-summary { border-top: 1px solid var(--bbc-gray-200); padding-top: var(--space-lg); margin-top: var(--space-md); }
+.result-summary__row { display: flex; justify-content: space-between; align-items: center; padding: var(--space-sm) 0; font-size: 0.9rem; }
+.result-summary__row span:first-child { color: var(--bbc-gray-500); }
+.result-summary__row span:last-child { font-weight: 600; color: var(--bbc-navy); }
+.result-summary__row.total { border-top: 2px solid var(--bbc-gray-200); margin-top: var(--space-sm); padding-top: var(--space-md); }
+.result-summary__row.total span:last-child { font-size: 1.15rem; color: var(--bbc-blue); }
+
+/* Rate badge */
+.rate-badge { display: inline-flex; align-items: center; gap: var(--space-sm); background: rgba(0,51,160,0.06); border: 1px solid rgba(0,51,160,0.12); padding: 0.45rem 0.85rem; border-radius: var(--radius-md); font-size: 0.82rem; color: var(--bbc-blue); font-weight: 600; margin-bottom: var(--space-lg); }
+.rate-badge svg { width: 16px; height: 16px; fill: var(--bbc-blue); }
+.rate-badge.premium { background: rgba(227,27,35,0.06); border-color: rgba(227,27,35,0.15); color: var(--bbc-red); }
+.rate-badge.premium svg { fill: var(--bbc-red); }
+
+/* Shape preview */
+.shape-preview { display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-lg); }
+.shape-preview__box { width: 120px; height: 80px; border: 2px dashed var(--bbc-blue); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; position: relative; transition: all var(--transition-base); background: rgba(0,51,160,0.03); }
+.shape-preview__box.circle { width: 100px; height: 100px; border-radius: 50%; }
+.shape-preview__box .dim-label { position: absolute; font-size: 0.7rem; font-weight: 600; color: var(--bbc-blue); background: var(--bbc-white); padding: 0 4px; }
+.shape-preview__box .dim-w { bottom: -10px; left: 50%; transform: translateX(-50%); }
+.shape-preview__box .dim-h { right: -26px; top: 50%; transform: translateY(-50%); }
+.shape-preview__box .dim-d { bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+/* WhatsApp CTA in result */
+.result-cta { margin-top: var(--space-lg); text-align: center; }
+.result-cta .btn { width: 100%; justify-content: center; }
+.btn--whatsapp { background: #25D366; color: var(--bbc-white); }
+.btn--whatsapp:hover { color: var(--bbc-white); background: #1DA851; transform: translateY(-2px); box-shadow: 0 0 20px rgba(37,211,102,0.3); }
+
+/* Pricing table mini */
+.pricing-ref { margin-top: var(--space-xl); }
+.pricing-ref h4 { font-size: 0.95rem; margin-bottom: var(--space-md); }
+.pricing-ref__table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.pricing-ref__table th { background: var(--bbc-gradient-hero); color: var(--bbc-white); padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; }
+.pricing-ref__table th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+.pricing-ref__table th:last-child { border-radius: 0 var(--radius-sm) 0 0; text-align: right; }
+.pricing-ref__table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--bbc-gray-100); color: var(--bbc-charcoal); }
+.pricing-ref__table td:last-child { text-align: right; font-weight: 600; color: var(--bbc-blue); }
+.pricing-ref__table tr:last-child td { border-bottom: none; }
+.pricing-ref__table tr:hover td { background: rgba(0,51,160,0.03); }
+
+/* Responsive layout */
+@media (max-width: 992px) {
+  .calc-wrapper { grid-template-columns: 1fr; }
+  .large-format__inner, .funeral-services__inner { grid-template-columns: 1fr !important; text-align: center; }
+  .large-format__image, .funeral-services__images { margin-top: var(--space-lg); }
+}
+@media (max-width: 480px) {
+  .dimensions-row { grid-template-columns: 1fr; }
+  .calc-card { padding: var(--space-lg); }
+  .price-display__amount { font-size: 2.4rem; }
+  .result-card__body { padding: var(--space-lg); }
+}
+
+/* Assistant Widget */
+.assistant-widget { position: fixed; bottom: 30px; right: 30px; z-index: 9999; font-family: var(--font-body); }
+.assistant-toggle { width: 60px; height: 60px; border-radius: 50%; background: var(--bbc-blue); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow-lg); transition: transform var(--transition-fast); border: none; }
+.assistant-toggle:hover { transform: scale(1.05); }
+.assistant-toggle svg { width: 30px; height: 30px; fill: white; }
+.assistant-panel { position: absolute; bottom: 80px; right: 0; width: 320px; background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); overflow: hidden; opacity: 0; pointer-events: none; transform: translateY(20px); transition: all var(--transition-base); display: flex; flex-direction: column; border: 1px solid var(--bbc-gray-200); }
+.assistant-panel.active { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.assistant-header { background: var(--bbc-gradient-hero); color: white; padding: var(--space-md); display: flex; justify-content: space-between; align-items: center; }
+.assistant-header h4 { color: white; margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.assistant-close { background: transparent; border: none; color: white; cursor: pointer; opacity: 0.8; }
+.assistant-close:hover { opacity: 1; }
+.assistant-body { padding: var(--space-md); min-height: 200px; max-height: 350px; overflow-y: auto; background: var(--bbc-off-white); display: flex; flex-direction: column; gap: var(--space-md); }
+.chat-msg { background: white; padding: 10px 14px; border-radius: 12px; font-size: 0.9rem; border: 1px solid var(--bbc-gray-200); max-width: 90%; line-height: 1.5; }
+.chat-msg.bot { align-self: flex-start; border-bottom-left-radius: 2px; }
+.chat-msg.user { align-self: flex-end; background: var(--bbc-blue); color: white; border-bottom-right-radius: 2px; border-color: var(--bbc-blue); }
+.chat-options { display: flex; flex-direction: column; gap: 8px; margin-top: 5px; }
+.chat-btn { background: white; border: 1px solid var(--bbc-blue); color: var(--bbc-blue); padding: 8px 12px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; text-align: left; transition: all 0.2s; }
+.chat-btn:hover { background: var(--bbc-blue); color: white; }
+.chat-btn.danger { border-color: var(--bbc-red); color: var(--bbc-red); }
+.chat-btn.danger:hover { background: var(--bbc-red); color: white; }
+
+
+/* Universal Search Hub */
+.quick-order-hub { background: var(--bbc-white); }
+.search-container { position: relative; margin-bottom: 2rem; max-width: 800px; margin: 0 auto 2rem auto; }
+.search-input { width: 100%; padding: 1.2rem 1.5rem; font-size: 1.15rem; border: 2px solid var(--bbc-blue); border-radius: var(--radius-full); box-shadow: var(--shadow-sm); transition: all 0.3s ease; }
+.search-input:focus { outline: none; box-shadow: 0 0 0 4px rgba(0, 51, 160, 0.15); }
+.search-results { position: absolute; top: 100%; left: 0; right: 0; background: white; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); max-height: 350px; overflow-y: auto; z-index: 1000; margin-top: 10px; display: none; }
+.search-results.active { display: block; }
+.search-item { padding: 12px 20px; cursor: pointer; border-bottom: 1px solid var(--bbc-gray-100); transition: background 0.2s; font-size: 1rem; }
+.search-item:hover { background: var(--bbc-gray-100); color: var(--bbc-blue); font-weight: 600; }
+.universal-form { display: none; max-width: 800px; margin: 0 auto; animation: slideUp 0.4s ease forwards; background: white; border-radius: var(--radius-xl); padding: var(--space-2xl); box-shadow: var(--shadow-lg); border: 1px solid var(--bbc-gray-200); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+@media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+.form-group { margin-bottom: 1rem; text-align: left; }
+.form-group label { display: block; font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; color: var(--bbc-navy); }
+.form-control { width: 100%; padding: 12px; border: 1px solid var(--bbc-gray-200); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 1rem; }
+
+</style>
+</head>
+<body>
+
+<?php wp_body_open(); ?>
+
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__info">
+      <span class="topbar__item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Sunyani–Berekum Rd, Catholic University Rd, Fiapre
+      </span>
+      <span class="topbar__item">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        0247666426 / 0548068470
+      </span>
+      <span class="topbar__item">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        bbcprintzfiapre@gmail.com
+      </span>
+    </div>
+    <span class="topbar__tagline">Quality at Affordable Price</span>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header" id="site-header">
+  <div class="container">
+    <a href="#" class="site-logo">
+      <img src="wp-content/themes/bbcprintz/assets/img/logo.jpg" alt="B.B.C PRINTZ">
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li class="active"><a href="#">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#features">Why Us</a></li>
+        <li><a href="#price-checker">Price Checker</a></li>
+        <li><a href="order.html" style="color: var(--bbc-red);">Order Goods</a></li>
+        <li><a href="#contact-section">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <a href="order.html" class="btn btn--primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        Shop Now
+      </a>
+    </div>
+    <button class="mobile-toggle" id="mobile-toggle"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Hero -->
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="container">
+    <div class="hero__content" data-aos="fade-right" data-aos-duration="1000">
+      <span class="hero__badge" data-aos="fade-down" data-aos-delay="200">
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        Fiapre's #1 Printing Press
+      </span>
+      <h1 data-aos="fade-up" data-aos-delay="300">Premium <span>Printing</span><br>Services You Can Trust</h1>
+      <p class="hero__desc" data-aos="fade-up" data-aos-delay="450">From business cards to large-format banners — B.B.C PRINTZ delivers quality printing at affordable prices. Serving Sunyani, Bono Region and all of Ghana.</p>
+      <div class="hero__actions" data-aos="fade-up" data-aos-delay="600">
+        <a href="order.html" class="btn btn--primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          Browse Services
+        </a>
+        <a href="#contact-section" class="btn btn--secondary">📞 Contact Us</a>
+      </div>
+    </div>
+    <div class="hero__visual" data-aos="zoom-in-left" data-aos-duration="1200" data-aos-delay="300">
+      <div class="hero__logo-ring">
+        <img src="wp-content/themes/bbcprintz/assets/img/logo.jpg" alt="B.B.C PRINTZ Logo">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Services -->
+<section class="services section-padding" id="services">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">Our Printing Services</h2>
+      <p class="section-subtitle">Professional printing solutions for individuals and businesses. Quality you can see and feel.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card" data-aos="fade-up">
+        <div class="service-card__image">
+          <img src="wp-content/themes/bbcprintz/assets/img/products/business-cards.png" alt="Business Cards">
+          <span class="service-card__badge">Cards</span>
+        </div>
+        <div class="service-card__body">
+          <h3 class="service-card__title">Business Cards</h3>
+          <p class="service-card__desc">Premium double-sided business cards on 350gsm card stock. Matte or gloss finish.</p>
+          
+        </div>
+      </div>
+
+      <div class="service-card" data-aos="fade-up">
+        <div class="service-card__image">
+          <img src="wp-content/themes/bbcprintz/assets/img/products/flyers-leaflets.png" alt="Flyers & Leaflets">
+          <span class="service-card__badge">Marketing</span>
+        </div>
+        <div class="service-card__body">
+          <h3 class="service-card__title">Flyers & Leaflets</h3>
+          <p class="service-card__desc">Full-colour A5 flyers on 130gsm gloss paper. Great for promotions and events.</p>
+          
+        </div>
+      </div>
+
+      <div class="service-card" data-aos="fade-up">
+        <div class="service-card__image">
+          <img src="wp-content/themes/bbcprintz/assets/img/products/banners-backdrops.png" alt="Banners & Backdrops">
+          <span class="service-card__badge">Large Format</span>
+        </div>
+        <div class="service-card__body">
+          <h3 class="service-card__title">Banners & Backdrops</h3>
+          <p class="service-card__desc">Weather-resistant flex banners with eyelets. Vibrant, durable ink for indoor or outdoor.</p>
+          
+        </div>
+      </div>
+
+      <div class="service-card" data-aos="fade-up">
+        <div class="service-card__image">
+          <img src="wp-content/themes/bbcprintz/assets/img/products/booklets-brochures.png" alt="Booklets & Brochures">
+          <span class="service-card__badge">Marketing</span>
+        </div>
+        <div class="service-card__body">
+          <h3 class="service-card__title">Booklets & Brochures</h3>
+          <p class="service-card__desc">Saddle-stitched full-colour booklets. Perfect for catalogues and company profiles.</p>
+          
+        </div>
+      </div>
+
+      <div class="service-card" data-aos="fade-up">
+        <div class="service-card__image">
+          <img src="wp-content/themes/bbcprintz/assets/img/products/stickers-labels.png" alt="Stickers & Labels">
+          <span class="service-card__badge">Labels</span>
+        </div>
+        <div class="service-card__body">
+          <h3 class="service-card__title">Stickers & Labels</h3>
+          <p class="service-card__desc">Custom-cut waterproof vinyl stickers and product labels. Fade-resistant.</p>
+          
+        </div>
+      </div>
+
+      <div class="service-card" data-aos="fade-up">
+        <div class="service-card__image">
+          <img src="wp-content/themes/bbcprintz/assets/img/products/tshirt-printing.png" alt="T-Shirt Printing">
+          <span class="service-card__badge">Apparel</span>
+        </div>
+        <div class="service-card__body">
+          <h3 class="service-card__title">T-Shirt Printing</h3>
+          <p class="service-card__desc">High-quality DTF/screen printing on cotton tees. Great for teams and events.</p>
+          
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center" style="margin-top:var(--space-2xl);">
+      <a href="#" class="btn btn--primary">View All Services →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Funeral Posters Showcase -->
+<section class="funeral-posters section-padding" id="funeral-posters" style="background: var(--bbc-white);">
+  <div class="container">
+    <div class="text-center" style="margin-bottom: var(--space-xl);">
+      <span class="section-subtitle">Honor Your Loved Ones</span>
+      <h2 class="section-title">Premium Funeral Posters & Banners</h2>
+      <p class="section-subtitle" style="max-width: 700px; margin: 0 auto;">We design and print elegant, high-quality "Call to Glory" and "In Loving Memory" posters. Crisp details, rich colors, and durable materials to give your loved ones a beautiful farewell.</p>
+    </div>
+    
+    <div class="poster-gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-md); align-items: start;">
+      <div class="poster-card" data-aos="zoom-in" data-aos-delay="100" style="border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); transition: transform var(--transition-base);">
+        <img src="wp-content/themes/bbcprintz/assets/img/posters/media__1784674054843.jpg" alt="Call to Glory Design 1" style="width: 100%; height: auto; display: block;">
+      </div>
+      <div class="poster-card" data-aos="zoom-in" data-aos-delay="200" style="border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); transition: transform var(--transition-base);">
+        <img src="wp-content/themes/bbcprintz/assets/img/posters/media__1784674055011.jpg" alt="Call to Glory Design 2" style="width: 100%; height: auto; display: block;">
+      </div>
+      <div class="poster-card" data-aos="zoom-in" data-aos-delay="300" style="border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); transition: transform var(--transition-base);">
+        <img src="wp-content/themes/bbcprintz/assets/img/posters/media__1784674055740.jpg" alt="Transition to Glory Design" style="width: 100%; height: auto; display: block;">
+      </div>
+      <div class="poster-card" data-aos="zoom-in" data-aos-delay="400" style="border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); transition: transform var(--transition-base);">
+        <img src="wp-content/themes/bbcprintz/assets/img/posters/media__1784674055788.jpg" alt="In Loving Memory Banner" style="width: 100%; height: auto; display: block;">
+      </div>
+    </div>
+    
+    <div class="text-center" style="margin-top: var(--space-xl);">
+      <a href="order.html" class="btn btn--primary">Order a Poster →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Large Format Printing -->
+<section class="large-format section-padding" id="large-format" style="background-color: var(--bbc-off-white);">
+  <div class="container">
+    <div class="large-format__inner" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center;">
+      <div class="large-format__content" data-aos="fade-right">
+        <span class="section-subtitle">Premium Quality</span>
+        <h2 class="section-title" style="text-align: left; margin-bottom: var(--space-sm);">Large Format Printing</h2>
+        <p>Bring your brand to life with our stunning large format printing. Whether you need eye-catching banners, high-quality stickers, or custom signage, we have the state-of-the-art equipment to deliver vibrant colors and crisp details at any scale.</p>
+        <ul style="list-style: none; padding: 0; margin-top: var(--space-md); margin-bottom: var(--space-lg); display: flex; flex-direction: column; gap: 10px;">
+          <li>✅ Custom Banners (Flex, Reflective, Mesh)</li>
+          <li>✅ Precision Cut Stickers & Labels</li>
+          <li>✅ One-Way Vision & Transparent Stickers</li>
+          <li>✅ Fast Turnaround & Exceptional Durability</li>
+        </ul>
+        <a href="#price-checker" class="btn btn--primary">Get an Instant Quote</a>
+      </div>
+      <div class="large-format__image" data-aos="fade-left" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <video src="wp-content/themes/bbcprintz/assets/img/IMG_6433.MOV" autoplay loop muted playsinline style="width: 100%; aspect-ratio: 16/9; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); object-fit: cover;"></video>
+        <img src="wp-content/themes/bbcprintz/assets/img/large-format-printing.jpg" alt="Large Format Stickers" style="width: 100%; aspect-ratio: 16/9; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); object-fit: cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Magazines & Company Profiles -->
+<section class="magazine-section section-padding" id="magazines">
+  <div class="container">
+    <div class="text-center" style="margin-bottom: var(--space-xl);">
+      <span class="section-subtitle">Make an Impression</span>
+      <h2 class="section-title">Magazines & Company Profiles</h2>
+      <p class="section-subtitle" style="max-width: 600px; margin: 0 auto;">Tell your brand's story with premium, high-quality company profiles, annual reports, and custom magazines. We combine rich colors with superior paper stock to give your business the professional edge it deserves.</p>
+    </div>
+    
+    <div class="magazine-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg);">
+      <div class="magazine-card" data-aos="fade-up" data-aos-delay="100">
+        <img src="wp-content/themes/bbcprintz/assets/img/magazine-1.jpg" alt="Company Profile Interior" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-md); object-fit: cover;">
+      </div>
+      <div class="magazine-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="wp-content/themes/bbcprintz/assets/img/magazine-2.jpg" alt="Company Profile Cover" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-md); object-fit: cover;">
+      </div>
+      <div class="magazine-card" data-aos="fade-up" data-aos-delay="300">
+        <img src="wp-content/themes/bbcprintz/assets/img/magazine-3.jpg" alt="Company Profile Layout" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-md); object-fit: cover;">
+      </div>
+    </div>
+    
+    <div class="text-center" style="margin-top: var(--space-xl);">
+      <a href="#contact-section" class="btn btn--primary">Discuss Your Project</a>
+    </div>
+  </div>
+</section>
+
+<!-- Book Binding & Queue System -->
+<section class="book-binding section-padding" id="book-binding">
+  <div class="container">
+    <div class="text-center" style="margin-bottom: var(--space-xl);">
+      <span class="section-subtitle">Fast & Reliable</span>
+      <h2 class="section-title">Professional Book Binding</h2>
+      <p class="section-subtitle" style="max-width: 600px; margin: 0 auto;">We offer high-quality book binding services. Each binding takes approximately 30 minutes. Check our live queue below to see your estimated wait time.</p>
+    </div>
+    
+  </div>
+</section>
+
+<!-- Funeral Services -->
+<section class="funeral-services section-padding" id="funeral-services" style="background-color: var(--bbc-off-white);">
+  <div class="container">
+    <div class="funeral-services__inner" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center;">
+      <div class="funeral-services__content" data-aos="fade-right">
+        <span class="section-subtitle">A Fitting Tribute</span>
+        <h2 class="section-title" style="text-align: left; margin-bottom: var(--space-sm);">Funeral Services & Stationery</h2>
+        <p>We provide comprehensive and dignified printing and design services for funerals, helping you honor the memories of your loved ones. From beautiful brochures to custom souvenirs, we handle all your funeral printing needs with care and professionalism.</p>
+        <ul style="list-style: none; padding: 0; margin-top: var(--space-md); margin-bottom: var(--space-lg); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left;">
+          <li>🕊️ Funeral Decor</li>
+          <li>🕊️ Custom T-Shirts</li>
+          <li>🕊️ Funeral Brochures</li>
+          <li>🕊️ Invitations</li>
+          <li>🕊️ Souvenirs & Paper Bags</li>
+          <li>🕊️ Handkerchiefs & Face Towels</li>
+          <li>🕊️ Key Holders</li>
+          <li>🕊️ Awisiado</li>
+          <li>🕊️ Banners & Posters</li>
+        </ul>
+        <a href="#contact-section" class="btn btn--primary">Contact Us for Details</a>
+      </div>
+      <div class="funeral-services__gallery-wrapper" data-aos="fade-left">
+        <div class="gallery-header" style="text-align: center; margin-bottom: var(--space-md); padding: 15px; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--bbc-red) 0%, var(--bbc-charcoal) 100%); color: white; box-shadow: var(--shadow-md);" data-aos="zoom-in" data-aos-delay="200">
+          <h3 style="margin: 0; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 2px;">✨ Exquisite Funeral Brochures ✨</h3>
+          <p style="margin: 5px 0 0 0; font-size: 0.9rem; opacity: 0.9;">Beautifully Crafted to Honor Your Loved Ones</p>
+        </div>
+        <div class="funeral-services__images" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: start;">
+          <img src="wp-content/themes/bbcprintz/assets/img/funeral-1.jpg" alt="Funeral Brochure 1" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-aos="fade-up" data-aos-delay="300">
+          <img src="wp-content/themes/bbcprintz/assets/img/funeral-2.jpg" alt="Funeral Brochure 2" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-aos="fade-up" data-aos-delay="400">
+          <img src="wp-content/themes/bbcprintz/assets/img/funeral-3.png" alt="Funeral Brochure 3" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-aos="fade-up" data-aos-delay="500">
+          <img src="wp-content/themes/bbcprintz/assets/img/funeral-4.png" alt="Funeral Brochure 4" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-aos="fade-up" data-aos-delay="600">
+          <img src="wp-content/themes/bbcprintz/assets/img/funeral-5.png" alt="Funeral Brochure 5" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-aos="fade-up" data-aos-delay="700">
+          <img src="wp-content/themes/bbcprintz/assets/img/funeral-6.png" alt="Funeral Brochure 6" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-aos="fade-up" data-aos-delay="800">
+        </div>
+      </div>
+    </div>
+
+    <!-- Funeral Decorations Gallery -->
+    <div class="funeral-decorations" style="margin-top: var(--space-2xl);" data-aos="fade-up">
+      <div class="gallery-header" style="text-align: center; margin-bottom: var(--space-lg); padding: 15px; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--bbc-blue) 0%, var(--bbc-charcoal) 100%); color: white; box-shadow: var(--shadow-md);" data-aos="zoom-in">
+        <h3 style="margin: 0; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 2px;">✨ Premium Funeral Decorations ✨</h3>
+        <p style="margin: 5px 0 0 0; font-size: 0.9rem; opacity: 0.9;">Elegant and Dignified Setups to Honor Your Loved Ones</p>
+      </div>
+      
+      <div class="decor-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+        <img src="wp-content/themes/bbcprintz/assets/img/decor-1.jpg" alt="Funeral Decoration 1" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: cover; aspect-ratio: 4/3; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-aos="fade-up" data-aos-delay="100">
+        <img src="wp-content/themes/bbcprintz/assets/img/decor-2.jpg" alt="Funeral Decoration 2" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: cover; aspect-ratio: 4/3; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-aos="fade-up" data-aos-delay="200">
+        <img src="wp-content/themes/bbcprintz/assets/img/decor-3.jpg" alt="Funeral Decoration 3" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: cover; aspect-ratio: 4/3; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-aos="fade-up" data-aos-delay="300">
+        <img src="wp-content/themes/bbcprintz/assets/img/decor-4.jpg" alt="Funeral Decoration 4" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: cover; aspect-ratio: 4/3; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-aos="fade-up" data-aos-delay="400">
+        <img src="wp-content/themes/bbcprintz/assets/img/decor-5.jpg" alt="Funeral Decoration 5" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: cover; aspect-ratio: 4/3; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-aos="fade-up" data-aos-delay="500">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Custom Plaques & Awards -->
+<section class="plaques section-padding" id="plaques">
+  <div class="container">
+    <div class="text-center" style="margin-bottom: var(--space-xl);">
+      <span class="section-subtitle">Excellence Recognized</span>
+      <h2 class="section-title">Custom Plaques & Awards</h2>
+      <p class="section-subtitle" style="max-width: 600px; margin: 0 auto;">Honor outstanding achievements with our beautifully crafted, premium custom plaques. Ideal for corporate awards, ceremonies, and special recognition events.</p>
+    </div>
+    
+    <div class="plaques-grid" style="display: flex; justify-content: center; gap: var(--space-xl); flex-wrap: wrap;">
+      <div class="plaque-card" data-aos="fade-up" data-aos-delay="100" style="flex: 1; min-width: 300px; max-width: 400px;">
+        <img src="wp-content/themes/bbcprintz/assets/img/plaque-1.jpg" alt="Custom Acrylic Plaque 1" style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <div class="plaque-card" data-aos="fade-up" data-aos-delay="200" style="flex: 1; min-width: 300px; max-width: 400px;">
+        <img src="wp-content/themes/bbcprintz/assets/img/plaque-2.jpg" alt="Custom Acrylic Plaque 2" style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+    </div>
+    
+    <div class="text-center" style="margin-top: var(--space-xl);">
+      <a href="#contact-section" class="btn btn--primary">Order a Custom Plaque</a>
+    </div>
+  </div>
+</section>
+
+<!-- Custom Sashes & Stoles -->
+<section class="sashes section-padding" id="sashes" style="background-color: var(--bbc-off-white);">
+  <div class="container">
+    <div class="text-center" style="margin-bottom: var(--space-xl);">
+      <span class="section-subtitle">Graduation & Events</span>
+      <h2 class="section-title">Custom Sashes & Stoles</h2>
+      <p class="section-subtitle" style="max-width: 600px; margin: 0 auto;">Personalized graduation sashes and event stoles. Upload your design and choose between high-quality DFT Print or premium Embroidery.</p>
+    </div>
+    
+    <div class="sashes-grid" style="display: flex; justify-content: center; gap: var(--space-xl); flex-wrap: wrap; margin-bottom: var(--space-xl);">
+      <div class="sash-card" data-aos="fade-up" data-aos-delay="100" style="flex: 1; min-width: 300px; max-width: 400px;">
+        <img src="wp-content/themes/bbcprintz/assets/img/sash-1.jpg" alt="Custom Sash 1" style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <div class="sash-card" data-aos="fade-up" data-aos-delay="200" style="flex: 1; min-width: 300px; max-width: 400px;">
+        <img src="wp-content/themes/bbcprintz/assets/img/sash-2.jpg" alt="Custom Sash 2" style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features section-padding" id="features">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">Why Choose B.B.C PRINTZ?</h2>
+      <p class="section-subtitle">We combine quality craftsmanship with modern printing technology to deliver outstanding results.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" data-aos="fade-up">
+        <div class="feature-card__icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <h3>Premium Quality</h3>
+        <p>High-resolution printing on premium materials. Every job meets our strict quality standards.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-card__icon">
+          <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        </div>
+        <h3>Affordable Prices</h3>
+        <p>Competitive pricing without compromising quality. The best value for your printing needs in Ghana.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-card__icon">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+        </div>
+        <h3>Fast Turnaround</h3>
+        <p>Quick production and timely delivery. Choose your preferred booking date at checkout.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-card__icon">
+          <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </div>
+        <h3>Ghana-wide Delivery</h3>
+        <p>We deliver across Ghana — Greater Accra, Kumasi, Takoradi, Bono Region and more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-banner">
+  <div class="container" style="position:relative;">
+    <h2>Ready to Print?</h2>
+    <p>Get your business cards, flyers, banners and more — designed and printed to perfection.</p>
+    <a href="order.html" class="btn btn--primary">Start Your Order 🖨️</a>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="location section-padding" id="contact-section">
+  <div class="container">
+    <div class="location__info">
+      <h2>Visit Our Shop</h2>
+      <p style="color:var(--bbc-gray-500);margin-bottom:var(--space-xl);">Come see our work and discuss your printing needs in person.</p>
+      <div class="location__detail">
+        <div class="location__detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div>
+          <h4>Address</h4>
+          <p>Sunyani–Berekum Rd, Catholic University Road, Fiapre</p>
+        </div>
+      </div>
+      <div class="location__detail">
+        <div class="location__detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </div>
+        <div>
+          <h4>Phone</h4>
+          <p>0247666426 / 0548068470</p>
+        </div>
+      </div>
+      <div class="location__detail">
+        <div class="location__detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+        </div>
+        <div>
+          <h4>Working Hours</h4>
+          <p>Mon-Sat: 7:30am - 9:00pm<br>Sun: 2:00pm - 9:00pm</p>
+        </div>
+      </div>
+      <div class="location__detail">
+        <div class="location__detail-icon" style="background:var(--bbc-red);">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <div>
+          <h4>Email</h4>
+          <p>bbcprintzfiapre@gmail.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="location__map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15774.7!2d-2.35!3d7.37!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdb5af34c832a73%3A0x5a0b7c3d9e3f4e8a!2sFiapre%2C+Sunyani!5e0!3m2!1sen!2sgh!4v1689000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="B.B.C PRINTZ Location"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="wp-content/themes/bbcprintz/assets/img/logo.jpg" alt="B.B.C PRINTZ">
+        <p>Quality printing at affordable price. Business cards, flyers, banners, booklets, stickers &amp; T-shirt printing.</p>
+        <p style="font-size:0.85rem;">
+          <strong style="color:var(--bbc-white);">📍 Location:</strong><br>
+          Sunyani–Berekum Rd,<br>
+          Catholic University Road, Fiapre
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#services">Shop</a></li>
+          <li><a href="#">Cart</a></li>
+          <li><a href="#">My Account</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#">Business Cards</a></li>
+          <li><a href="#">Flyers &amp; Leaflets</a></li>
+          <li><a href="#">Banners</a></li>
+          <li><a href="#">Booklets</a></li>
+          <li><a href="#">Stickers &amp; Labels</a></li>
+          <li><a href="#">T-Shirt Printing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul>
+          <li>📍 Sunyani–Berekum Rd, Fiapre</li>
+          <li>📞 0247666426 / 0548068470</li>
+          <li>📧 bbcprintzfiapre@gmail.com</li>
+          <li>🕐 Mon-Sat: 7:30am - 9:00pm, Sun: 2:00pm - 9:00pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 <strong>B.B.C PRINTZ</strong>. All rights reserved.</span>
+      <span>Quality at Affordable Price — <a href="#services">Order Now</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Mobile menu toggle
+  var toggle = document.querySelector('.mobile-toggle');
+  var nav = document.querySelector('.main-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function() {
+      toggle.classList.toggle('active');
+      nav.classList.toggle('active');
+    });
+  }
+  // Sticky header shadow on scroll
+  var header = document.querySelector('.site-header');
+  if (header) {
+    window.addEventListener('scroll', function() {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    });
+  }
+
+  // Price Calculator Logic
+  const calcCard = document.querySelector('.price-calculator');
+  if (calcCard) {
+    const shapeBtns = document.querySelectorAll('.shape-toggle__btn');
+    const unitBtns = document.querySelectorAll('.unit-toggle__btn');
+    const productSelect = document.getElementById('product-type');
+    const lenInput = document.getElementById('calc-length');
+    const hgtInput = document.getElementById('calc-height');
+    const hgtGroup = document.getElementById('height-group');
+    const unitLabels = [document.getElementById('unit-label-1'), document.getElementById('unit-label-2')];
+    
+    let currentShape = 'rectangle';
+    let currentUnit = 'in';
+    let currentRate = 4.5;
+
+    function getLinearFt(val, unit) {
+      if (!val) return 0;
+      if (unit === 'in') return val / 12;
+      if (unit === 'cm') return val / 30.48;
+      if (unit === 'm') return val * 3.28084;
+      return val;
+    }
+
+    function calculate() {
+      let l = parseFloat(lenInput.value) || 0;
+      let h = parseFloat(hgtInput.value) || 0;
+      
+      let lFt = getLinearFt(l, currentUnit);
+      let hFt = getLinearFt(h, currentUnit);
+
+      let areaSqFt = 0;
+      let displayL = l ? l : '—';
+      let displayH = h ? h : '—';
+      let dimsText = '';
+
+      if (currentShape === 'circle') {
+        // Circle treats length as diameter, and it prices as a square based on that side
+        areaSqFt = lFt * lFt;
+        dimsText = `${displayL} ${currentUnit} (Diameter)`;
+        document.getElementById('preview-dim-w').textContent = `${displayL} ${currentUnit}`;
+        document.getElementById('preview-dim-h').style.display = 'none';
+        
+        document.getElementById('shape-preview-box').classList.add('circle');
+      } else {
+        areaSqFt = lFt * hFt;
+        dimsText = `${displayL} × ${displayH} ${currentUnit}`;
+        document.getElementById('preview-dim-w').textContent = `${displayL} ${currentUnit}`;
+        document.getElementById('preview-dim-h').textContent = `${displayH} ${currentUnit}`;
+        document.getElementById('preview-dim-h').style.display = 'block';
+        
+        document.getElementById('shape-preview-box').classList.remove('circle');
+      }
+
+      let totalCost = areaSqFt * currentRate;
+
+      // Update UI
+      const priceAmtEl = document.getElementById('price-amount');
+      priceAmtEl.innerHTML = `<span class="price-display__currency">GH₵</span> ${totalCost.toFixed(2)}`;
+      priceAmtEl.classList.remove('updated');
+      void priceAmtEl.offsetWidth; // trigger reflow
+      priceAmtEl.classList.add('updated');
+
+      document.getElementById('summary-product').textContent = productSelect.options[productSelect.selectedIndex].text;
+      document.getElementById('summary-shape').textContent = currentShape.charAt(0).toUpperCase() + currentShape.slice(1);
+      document.getElementById('summary-dimensions').textContent = dimsText;
+      document.getElementById('summary-area').textContent = `${areaSqFt.toFixed(2)} sq ft`;
+      document.getElementById('summary-rate').textContent = `GH₵ ${currentRate.toFixed(2)} / sq ft`;
+      document.getElementById('summary-total').textContent = `GH₵ ${totalCost.toFixed(2)}`;
+
+      // Update Rate Badge
+      const rateBadge = document.getElementById('rate-badge');
+      if (currentRate > 5) {
+        rateBadge.classList.add('premium');
+        document.getElementById('rate-text').textContent = `Premium Rate: GH₵ ${currentRate.toFixed(2)} / sq ft`;
+      } else {
+        rateBadge.classList.remove('premium');
+        document.getElementById('rate-text').textContent = `Standard Rate: GH₵ ${currentRate.toFixed(2)} / sq ft`;
+      }
+      
+      // WhatsApp Link
+      let msg = `Hello B.B.C PRINTZ, I would like to place an order:%0A%0A*Product*: ${productSelect.options[productSelect.selectedIndex].text}%0A*Shape*: ${currentShape}%0A*Dimensions*: ${dimsText}%0A*Estimated Cost*: GH₵ ${totalCost.toFixed(2)}%0A%0APlease let me know how to proceed.`;
+      document.getElementById('whatsapp-order').href = `https://wa.me/233247666426?text=${msg}`;
+    }
+
+    // Event Listeners
+    shapeBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        shapeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentShape = btn.dataset.shape;
+        if (currentShape === 'circle') {
+          hgtGroup.style.display = 'none';
+          document.getElementById('dimensions-row').classList.add('single');
+          lenInput.placeholder = "Diameter";
+        } else {
+          hgtGroup.style.display = 'block';
+          document.getElementById('dimensions-row').classList.remove('single');
+          lenInput.placeholder = "Length";
+        }
+        calculate();
+      });
+    });
+
+    unitBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        unitBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentUnit = btn.dataset.unit;
+        unitLabels.forEach(l => l.textContent = currentUnit);
+        calculate();
+      });
+    });
+
+    productSelect.addEventListener('change', (e) => {
+      const selectedOption = e.target.options[e.target.selectedIndex];
+      currentRate = parseFloat(selectedOption.dataset.rate);
+      calculate();
+    });
+
+    lenInput.addEventListener('input', calculate);
+    hgtInput.addEventListener('input', calculate);
+    
+    // Initial calculate
+    calculate();
+  }
+});
+</script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 100,
+    easing: 'ease-out-cubic'
+  });
+</script>
+
+<!-- Assistant Widget -->
+<div class="assistant-widget">
+  <button class="assistant-toggle" id="assistant-toggle">
+    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/><path d="M7 9h10v2H7zm0-3h10v2H7zm0 6h7v2H7z"/></svg>
+  </button>
+  <div class="assistant-panel" id="assistant-panel">
+    <div class="assistant-header">
+      <h4><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.38-1 1.73V7h1a3 3 0 0 1 3 3v2h2v2h-2v2h-2v3a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-3H9v-2H7v-2h2v-2a3 3 0 0 1 3-3h1V5.73c-.6-.35-1-.99-1-1.73a2 2 0 0 1 2-2z" fill="white"/></svg> B.B.C Assistant</h4>
+      <button class="assistant-close" id="assistant-close"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    </div>
+    <div class="assistant-body" id="assistant-body">
+      <div class="chat-msg bot">Hi there! 👋 Welcome to B.B.C PRINTZ. How can I help you today?</div>
+      <div class="chat-options" id="chat-options-1">
+        <button class="chat-btn" onclick="chatReply('I want to leave a review', 1)">I want to leave a review 🌟</button>
+        <button class="chat-btn" onclick="chatReply('I need help with pricing', 1)">I need help with pricing 💰</button>
+        <button class="chat-btn" onclick="chatReply('I want to contact support', 1)">I want to contact support 📞</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Assistant Logic
+document.getElementById('assistant-toggle').addEventListener('click', function() {
+  document.getElementById('assistant-panel').classList.add('active');
+  this.style.transform = 'scale(0)';
+});
+
+document.getElementById('assistant-close').addEventListener('click', function() {
+  document.getElementById('assistant-panel').classList.remove('active');
+  document.getElementById('assistant-toggle').style.transform = 'scale(1)';
+});
+
+function chatReply(msg, step) {
+  const body = document.getElementById('assistant-body');
+  document.getElementById(`chat-options-${step}`).style.display = 'none';
+  
+  const userMsg = document.createElement('div');
+  userMsg.className = 'chat-msg user';
+  userMsg.textContent = msg;
+  body.appendChild(userMsg);
+  
+  setTimeout(() => {
+    const botMsg = document.createElement('div');
+    botMsg.className = 'chat-msg bot';
+    
+    if (msg.includes('review')) {
+      botMsg.innerHTML = `Thank you for choosing us! How was your experience with our printing services?
+      <div class="chat-options" id="chat-options-2" style="margin-top:10px;">
+        <button class="chat-btn" onclick="chatReply('It was excellent! 😊', 2)">It was excellent! 😊</button>
+        <button class="chat-btn danger" onclick="chatReply('It was bad 😞', 2)">It was bad 😞</button>
+      </div>`;
+    } else if (msg.includes('excellent')) {
+      botMsg.innerHTML = `That's wonderful to hear! We would really appreciate it if you could share your experience with others on our Google page.<br><br><a href="#" class="btn btn--primary" style="padding:5px 10px;font-size:0.8rem;text-align:center;width:100%;margin-top:5px;box-sizing:border-box;">Leave a Google Review</a>`;
+    } else if (msg.includes('bad')) {
+      botMsg.innerHTML = `We are so sorry to hear that. We take feedback very seriously and want to fix it. Please contact management directly at <strong>0247666426</strong> or email <strong>bbcprintzfiapre@gmail.com</strong> so we can resolve this for you immediately.`;
+    } else if (msg.includes('pricing')) {
+      botMsg.innerHTML = `We have a handy <strong>Price Checker</strong> right on this page! You can select your product and dimensions to get an instant quote. <br><br><a href="#price-checker" onclick="document.getElementById('assistant-close').click();" style="text-decoration:underline;">Go to Price Checker</a>`;
+    } else {
+      botMsg.innerHTML = `You can reach us directly at <strong>0247666426 / 0548068470</strong> or email <strong>bbcprintzfiapre@gmail.com</strong>.<br><br><strong>Working Hours:</strong><br>Mon-Sat: 7:30am - 9:00pm<br>Sun: 2:00pm - 9:00pm`;
+    }
+    
+    body.appendChild(botMsg);
+    body.scrollTop = body.scrollHeight;
+  }, 600);
+}
+</script>
+
+<!-- AOS Script -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 50
+  });
+</script>
+
+<script>
+// Mobile menu
+const mobileToggle = document.getElementById('mobile-toggle');
+const mainNav = document.getElementById('main-nav');
+if (mobileToggle && mainNav) {
+  mobileToggle.addEventListener('click', () => {
+    mainNav.classList.toggle('active');
+  });
+}
+</script>
+
+<script>
+const products = [
+  "Envelopes",
+  "Banners",
+  "Stickers",
+  "Souvenirs",
+  "T-shirts",
+  "Posters",
+  "Picture Frames",
+  "Screen Printing",
+  "Receipts and Invoices",
+  "Thesis",
+  "Project Work",
+  "Business Cards",
+  "Brochures",
+  "Magazine",
+  "Invitations Cards",
+  "Letter Head",
+  "3D Signboards",
+  "Outdoor Funeral Posters (\"Call to Glory\" / \"Transition\" wall posters)",
+  "Funeral Announcement Brochures & Order of Service Booklets",
+  "Academic Project Work & Thesis Hardbinding (UENR, STU, Nursing Colleges)",
+  "Student Lecture Handouts & Course Slides",
+  "Weekly Church Bulletins & Sunday Program Sheets",
+  "Large Vinyl Funeral Banners & Street Signs",
+  "Business Cards (traders, enterprise owners, civil servants)",
+  "Crusade, Convention & Church Event Banners",
+  "Duplicate/Triplicate Receipt & Invoice Carbon Books",
+  "Wedding & Engagement Invitation Cards",
+  "Class Assignments & Exam Photocopy Sets",
+  "Adhesive Product Labels & Stickers (for local honey, cosmetics, bottled drinks, sachet water)",
+  "Custom Branded Event T-Shirts & Jerseys (funeral groups, campus clubs, family reunions)",
+  "Custom Event Souvenirs (hand fans, branded carrier bags, handkerchiefs)",
+  "Special Seed & Tithe Offering Envelopes"
+];
+
+const searchInput = document.getElementById('product-search');
+const resultsBox = document.getElementById('search-results');
+const universalForm = document.getElementById('universal-order-form');
+const productTitle = document.getElementById('selected-product-title');
+const genericSizeInput = document.getElementById('generic-size');
+const calculatorInputs = document.getElementById('calculator-inputs');
+const priceContainer = document.getElementById('dynamic-price-container');
+const priceDisplay = document.getElementById('calculated-price');
+const calcLength = document.getElementById('calc-length');
+const calcWidth = document.getElementById('calc-width');
+const calcUnit = document.getElementById('calc-unit');
+
+function calculatePrice() {
+  const length = parseFloat(calcLength.value) || 0;
+  const width = parseFloat(calcWidth.value) || 0;
+  const unit = calcUnit.value;
+  
+  let areaSqFt = 0;
+  if (unit === 'ft') {
+    areaSqFt = length * width;
+  } else if (unit === 'in') {
+    areaSqFt = (length * width) / 144;
+  }
+  
+  const price = areaSqFt * 4.5;
+  priceDisplay.textContent = price.toFixed(2);
+}
+
+if (calcLength) {
+  [calcLength, calcWidth, calcUnit].forEach(el => {
+    if(el) el.addEventListener('input', calculatePrice);
+  });
+}
+
+function renderList(filterText = '') {
+    if (!resultsBox) return;
+    resultsBox.innerHTML = '';
+    const val = filterText.toLowerCase();
+    
+    const filtered = products.filter(p => p.toLowerCase().includes(val));
+    
+    if (filtered.length > 0) {
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'search-item';
+        
+        if (val) {
+            const regex = new RegExp(`(${val})`, "gi");
+            div.innerHTML = item.replace(regex, "<strong>$1</strong>");
+        } else {
+            div.innerHTML = item;
+        }
+        
+        div.addEventListener('click', (e) => {
+          e.stopPropagation();
+          searchInput.value = item;
+          resultsBox.classList.remove('active');
+          showOrderForm(item);
+        });
+        
+        resultsBox.appendChild(div);
+      });
+      resultsBox.classList.add('active');
+    } else {
+      const emptyDiv = document.createElement('div');
+      emptyDiv.className = 'search-item';
+      emptyDiv.innerHTML = '<em>No matching products found.</em>';
+      emptyDiv.style.color = '#999';
+      emptyDiv.style.cursor = 'default';
+      resultsBox.appendChild(emptyDiv);
+      resultsBox.classList.add('active');
+    }
+}
+
+function showOrderForm(productName) {
+  if (!universalForm) return;
+  productTitle.textContent = `Order: ${productName}`;
+  universalForm.style.display = 'block';
+  
+  const nameLower = productName.toLowerCase();
+  const needsCalculator = nameLower.includes('banner') || nameLower.includes('sticker');
+  
+  if (needsCalculator) {
+    genericSizeInput.style.display = 'none';
+    calculatorInputs.style.display = 'block';
+    priceContainer.style.display = 'block';
+    calcLength.value = '';
+    calcWidth.value = '';
+    priceDisplay.textContent = '0.00';
+  } else {
+    genericSizeInput.style.display = 'block';
+    calculatorInputs.style.display = 'none';
+    priceContainer.style.display = 'none';
+  }
+  
+  universalForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+if (searchInput) {
+  searchInput.addEventListener('focus', function() { renderList(this.value); });
+  searchInput.addEventListener('click', function() { renderList(this.value); });
+  searchInput.addEventListener('input', function() { renderList(this.value); });
+  
+  document.addEventListener('click', function(e) {
+    if (e.target !== searchInput && e.target !== resultsBox && !resultsBox.contains(e.target)) {
+      resultsBox.classList.remove('active');
+    }
+  });
+}
+</script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true
+  });
+</script>
+</body>
+</html>

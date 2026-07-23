@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Portal - BBC Printz</title>
+    <link href="site/wp-content/themes/bbcprintz/style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      /* --- MILLION DOLLAR DESIGN SYSTEM --- */
+      :root {
+        --glass-bg: rgba(255, 255, 255, 0.85);
+        --glass-border: rgba(255, 255, 255, 0.4);
+        --glass-shadow: 0 8px 32px 0 rgba(0, 51, 160, 0.08);
+        --card-radius: 20px;
+      }
+      
+      body { 
+        background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); 
+        display: flex; flex-direction: column; min-height: 100vh; margin: 0; 
+        font-family: 'Inter', sans-serif;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Animated Background Elements */
+      body::before, body::after {
+        content: ''; position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1; animation: float 10s ease-in-out infinite alternate;
+      }
+      body::before { width: 400px; height: 400px; background: rgba(26, 26, 46, 0.1); top: -100px; left: -100px; }
+      body::after { width: 500px; height: 500px; background: rgba(0, 51, 160, 0.15); bottom: -150px; right: -150px; animation-delay: -5s; }
+      @keyframes float { 0% { transform: translate(0, 0); } 100% { transform: translate(30px, 30px); } }
+
+      header { 
+        background: linear-gradient(90deg, var(--bbc-navy) 0%, var(--bbc-blue) 100%); 
+        padding: 18px 30px; display: flex; justify-content: space-between; align-items: center; 
+        color: white; border-bottom: 5px solid #cbd5e1; 
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        position: relative; z-index: 10;
+      }
+      .header-logo { height: 38px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); transition: transform 0.3s; }
+      .header-logo:hover { transform: scale(1.05); }
+      
+      .logout-btn { 
+        background: var(--bbc-navy-light); 
+        border: 1px solid rgba(255,255,255,0.2); color: white; padding: 8px 24px; border-radius: 30px; 
+        cursor: pointer; text-decoration: none; font-size: 0.95rem; font-weight: 700; 
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); 
+      }
+      .logout-btn:hover { 
+        transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); background: var(--bbc-navy);
+      }
+      
+      /* --- UNIQUE LOGIN INTERFACE --- */
+      #login-view {
+        display: flex; height: 100vh; width: 100vw; background: white; position: fixed; top: 0; left: 0; z-index: 100;
+      }
+      .login-split-left {
+        flex: 1; background: linear-gradient(135deg, var(--bbc-navy) 0%, var(--bbc-blue) 100%);
+        display: flex; flex-direction: column; justify-content: center; align-items: center;
+        color: white; padding: 40px; position: relative; overflow: hidden;
+      }
+      .login-split-left::after {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+        background: url('wp-content/themes/bbcprintz/assets/img/pattern.png') repeat; opacity: 0.1; mix-blend-mode: overlay;
+      }
+      .login-brand-content { position: relative; z-index: 2; text-align: center; max-width: 400px; }
+      .login-brand-content img { height: 80px; margin-bottom: 20px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3)); }
+      .login-brand-content h1 { color: #ffffff !important; font-size: 2.5rem; font-weight: 800; margin: 0 0 10px 0; letter-spacing: -1px; }
+      .login-brand-content p { font-size: 1.1rem; opacity: 0.8; line-height: 1.6; }
+      
+      .login-split-right {
+        flex: 1; display: flex; justify-content: center; align-items: center; background: #f8fafc;
+      }
+      .login-container { 
+        width: 100%; max-width: 420px; 
+        background: white; padding: 50px 40px; border-radius: 24px; 
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05); 
+        border: 1px solid rgba(0,0,0,0.02);
+        animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+      
+      .dashboard-container { display: flex; flex: 1; overflow: hidden; }
+      
+      .sidebar { 
+        width: 360px; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(15px);
+        border-right: 1px solid var(--glass-border); display: flex; flex-direction: column; 
+        overflow-y: auto; box-shadow: 5px 0 20px rgba(0,0,0,0.03); z-index: 5;
+      }
+      
+      .main-content { 
+        flex: 1; padding: 30px; overflow-y: auto; 
+        background: transparent; 
+      }
+      
+      .tab-nav { display: flex; background: #f1f5f9; padding: 10px; gap: 10px; border-bottom: 1px solid #e2e8f0; }
+      .tab-btn { 
+        flex: 1; padding: 12px; text-align: center; font-weight: 700; color: #475569; 
+        cursor: pointer; border-radius: 12px; transition: all 0.3s;
+        border: 1px solid transparent; background: transparent;
+      }
+      .tab-btn.active { 
+        color: white; background: var(--bbc-navy); 
+        box-shadow: 0 4px 15px rgba(26, 26, 46, 0.2);
+      }
+      .tab-btn:not(.active):hover { background: rgba(0,0,0,0.03); }
+
+      .order-item { 
+        padding: 18px 20px; border-bottom: 1px solid rgba(0,0,0,0.03); cursor: pointer; 
+        transition: all 0.3s; border-left: 4px solid transparent; 
+        background: transparent;
+      }
+      .order-item:hover { background: white; border-left: 4px solid var(--bbc-blue-light); padding-left: 24px; }
+      .order-item.active { background: white; border-left: 4px solid var(--bbc-blue); box-shadow: 0 4px 15px rgba(0,51,160,0.08); z-index: 1; position: relative; }
+      
+      .order-id { font-size: 0.85rem; color: var(--bbc-blue); font-weight: 800; letter-spacing: 0.5px; }
+      .order-title { font-weight: 700; color: #2d3748; margin: 8px 0; font-size: 1.05rem; }
+      .order-meta { font-size: 0.85rem; color: #718096; display: flex; justify-content: space-between; align-items: center; }
+      
+      .status-badge { padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+      .status-pending { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+      .status-processing { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+      .status-completed { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+      .status-cancelled { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+      
+      .detail-card { 
+        background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        padding: 30px; border-radius: var(--card-radius); 
+        box-shadow: var(--glass-shadow); border: 1px solid var(--glass-border);
+        margin-bottom: 25px; transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .detail-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,51,160,0.12); }
+      
+      .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .detail-row { margin-bottom: 12px; }
+      .detail-label { font-size: 0.75rem; color: #a0aec0; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; margin-bottom: 4px; }
+      .detail-val { font-size: 1.05rem; color: #2d3748; font-weight: 600; }
+      
+      .chat-box { 
+        height: 350px; overflow-y: auto; border: 1px solid var(--glass-border); border-radius: 16px; 
+        padding: 20px; background: rgba(255,255,255,0.6); display: flex; flex-direction: column; gap: 15px; 
+        margin-bottom: 15px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.02); 
+      }
+      .chat-msg { max-width: 75%; padding: 12px 18px; border-radius: 20px; font-size: 0.95rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); line-height: 1.5; animation: slideUp 0.3s ease-out; }
+      .chat-worker { background: linear-gradient(135deg, var(--bbc-blue) 0%, #1a5cc8 100%); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+      .chat-customer { background: white; color: #2d3748; align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid #edf2f7; }
+      .chat-meta { font-size: 0.7rem; opacity: 0.8; margin-bottom: 4px; font-weight: 600; }
+
+      .worker-card { 
+        background: white; border: 1px solid #edf2f7; padding: 20px; border-radius: 16px; 
+        margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; 
+        box-shadow: 0 2px 10px rgba(0,0,0,0.02); transition: all 0.3s;
+      }
+      .worker-card:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(0,0,0,0.06); border-color: var(--bbc-blue-light); }
+      
+      #camera-container { width: 100%; max-width: 350px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #000; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 4px solid white; }
+      #webcam-video { width: 100%; height: auto; display: block; }
+      #camera-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; border: 3px dashed rgba(255,255,255,0.7); margin: 25px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 9999px rgba(0,0,0,0.4); }
+      
+      /* Input overrides for premium feel */
+      .form-control { 
+        background: rgba(255,255,255,0.9); border: 2px solid #e2e8f0; border-radius: 12px; 
+        padding: 12px 15px; font-size: 1rem; transition: all 0.3s; width: 100%; box-sizing: border-box;
+      }
+      .form-control:focus { border-color: var(--bbc-blue); box-shadow: 0 0 0 3px rgba(0,51,160,0.1); outline: none; background: white; }
+      .form-group label { font-size: 0.85rem; font-weight: 700; color: #4a5568; margin-bottom: 8px; display: block; }
+
+    </style>
+</head>
+<body>
+
+  <!-- Login Section -->
+  <div id="login-view">
+    <div class="login-split-left">
+      <div class="login-brand-content">
+        <h1>B.B.C PRINTZ</h1>
+        <p>Premium printing management system for staff and administrators. Delivering quality at an affordable price.</p>
+      </div>
+    </div>
+    <div class="login-split-right">
+      <div class="login-container">
+        <div style="text-align: center; margin-bottom: 30px;">
+          <h2 style="color: var(--bbc-navy); margin: 0 0 5px 0; font-size: 1.8rem;">Welcome Back</h2>
+          <p style="color: #64748b; font-size: 0.95rem; margin: 0;">Sign in to your staff account to continue</p>
+        </div>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="wp-username" class="form-control" value="romeo" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div style="position: relative;">
+              <input type="password" id="wp-password" class="form-control" value="RomeoAdmin2026!" required style="padding-right: 40px;">
+              <span onclick="togglePassword('wp-password', this)" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8; font-size: 1.1rem; transition: color 0.2s;" onmouseover="this.style.color='var(--bbc-blue)'" onmouseout="this.style.color='#94a3b8'">👁️</span>
+            </div>
+          </div>
+          <button type="submit" id="login-btn" class="btn btn--primary" style="width: 100%; padding: 14px; font-size: 1.05rem; border-radius: 12px; background: var(--bbc-blue); color: white; font-weight: bold; margin-top: 10px; transition: all 0.3s; border: none;">Secure Log In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div id="dashboard-view" style="display: none; flex-direction: column; height: 100vh;">
+    <header>
+      <img src="wp-content/themes/bbcprintz/assets/img/logo.png" alt="BBC Printz" class="header-logo">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <span style="font-size: 0.9rem;">Logged in as: <strong id="logged-user"></strong></span>
+        <a href="#" onclick="logout()" class="logout-btn">Log Out</a>
+      </div>
+    </header>
+    
+    <div class="dashboard-container">
+      
+      <!-- Sidebar Navigation & Lists -->
+      <div class="sidebar">
+        
+        <div class="tab-nav">
+          <div class="tab-btn active" id="tab-orders" onclick="switchSidebarTab('orders')">Orders</div>
+          <div class="tab-btn" id="tab-workers" onclick="switchSidebarTab('workers')" style="display: none;">Workers</div>
+        </div>
+
+        <div id="orders-sidebar-content">
+          <div style="padding: 15px; border-bottom: 1px solid #eee; background: #fafafa; display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="margin: 0; font-size: 1rem; color: #333;">Active Orders</h3>
+            <button onclick="fetchOrders()" class="btn btn--outline-blue" style="padding: 5px 10px; font-size: 0.8rem;">Refresh</button>
+          </div>
+          <div id="orders-container"></div>
+        </div>
+
+        <div id="workers-sidebar-content" style="display: none;">
+          <div style="padding: 15px; border-bottom: 1px solid #eee; background: #fafafa;">
+            <button onclick="showWorkerRegistration()" class="btn btn--primary" style="width: 100%; font-size: 0.9rem;">+ Register New Worker</button>
+          </div>
+          <div id="workers-container" style="padding: 15px;"></div>
+        </div>
+
+      </div>
+
+      <!-- Main Content Area -->
+      <div class="main-content">
+        
+        <!-- Placeholder View -->
+        <div id="main-placeholder" style="text-align: center; color: #888; margin-top: 100px;">
+          <svg style="width: 50px; height: 50px; color: #ccc;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+          <p>Select an item from the sidebar.</p>
+        </div>
+
+        <!-- Order Details View -->
+        <div id="order-details-container" style="display: none;"></div>
+
+        <!-- Worker Details View -->
+        <div id="worker-details-container" style="display: none;"></div>
+
+        <!-- Worker Registration View -->
+        <div id="worker-registration-container" style="display: none; max-width: 600px; margin: 0 auto;">
+          <div class="detail-card">
+            <h2 style="margin-top: 0; color: var(--bbc-blue);">Worker KYC & Registration</h2>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">Register a new staff member and capture their required identification documents.</p>
+            
+            <form id="worker-reg-form" onsubmit="submitWorkerRegistration(event)">
+              
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" id="w-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <input type="tel" id="w-phone" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Account Type</label>
+                  <select id="w-role" class="form-control" required>
+                    <option value="staff">Staff</option>
+                    <option value="admin">Administrator</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Job Title / Role</label>
+                  <input type="text" id="w-job-title" class="form-control" placeholder="e.g. Designer, Manager, CEO" required>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Email Address</label>
+                  <input type="email" id="w-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label>Login Username</label>
+                  <input type="text" id="w-user" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Temporary Password</label>
+                <div style="position: relative;">
+                  <input type="password" id="w-pass" class="form-control" required style="padding-right: 40px;">
+                  <span onclick="togglePassword('w-pass', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #888; font-size: 1.2rem;">👁️</span>
+                </div>
+              </div>
+
+              <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+              <h3 style="font-size: 1.1rem; margin-bottom: 15px;">Identification</h3>
+
+              <div class="form-group">
+                <label>Ghana Card Number</label>
+                <input type="text" id="w-ghana-id" class="form-control" placeholder="GHA-XXXXXXXXX-X" required>
+              </div>
+
+              <div class="form-group">
+                <label>Upload Ghana Card Scan (PDF/Image)</label>
+                <input type="file" id="w-ghana-file" class="form-control" accept="image/*,.pdf" required>
+              </div>
+
+              <div class="form-group">
+                <label>Live Passport Picture</label>
+                <div style="background: #f8f9fa; border: 1px solid #ddd; padding: 15px; border-radius: 8px; text-align: center;">
+                  
+                  <div id="camera-wrapper">
+                    <div id="camera-container">
+                      <video id="webcam-video" autoplay playsinline></video>
+                      <div id="camera-overlay"></div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                      <button type="button" class="btn btn--outline-blue" onclick="startCamera()" id="btn-start-cam">Start Camera</button>
+                      <button type="button" class="btn btn--primary" onclick="takeSnapshot()" id="btn-take-snap" style="display:none;">Take Photo</button>
+                    </div>
+                  </div>
+
+                  <div id="snapshot-wrapper" style="display: none;">
+                    <canvas id="snapshot-canvas" style="max-width: 100%; border-radius: 8px; border: 2px solid var(--bbc-blue);"></canvas>
+                    <div style="margin-top: 10px;">
+                      <button type="button" class="btn btn--outline-blue" onclick="retakePhoto()">Retake Photo</button>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <button type="submit" id="w-submit-btn" class="btn btn--primary" style="width: 100%; font-size: 1.1rem; padding: 15px;">Register Worker</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Template for Order Details -->
+  <template id="order-detail-template">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+      <div>
+        <h2 style="margin: 0 0 5px 0; color: var(--bbc-blue);" id="det-title">Order Title</h2>
+        <span class="order-id" id="det-id">#ID</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 0.9rem; font-weight: 600;">Status:</span>
+        <select id="status-select" class="form-control" style="width: auto; padding: 5px 10px;" onchange="updateStatus(this.value)">
+          <option value="Pending">Pending</option>
+          <option value="Processing">Processing</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <!-- Customer Info -->
+      <div class="detail-card">
+        <h3 style="margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px; font-size: 1.1rem;">Customer</h3>
+        <div class="detail-row"><div class="detail-label">Name</div><div class="detail-val" id="det-cname"></div></div>
+        <div class="detail-row"><div class="detail-label">Phone</div><div class="detail-val" id="det-cphone"></div></div>
+        <div class="detail-row"><div class="detail-label">Payment Network</div><div class="detail-val" id="det-cnetwork"></div></div>
+      </div>
+
+      <!-- Order Info -->
+      <div class="detail-card">
+        <h3 style="margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px; font-size: 1.1rem;">Order Details</h3>
+        <div class="detail-row"><div class="detail-label">Product</div><div class="detail-val" id="det-product"></div></div>
+        <div class="detail-row"><div class="detail-label">Quantity</div><div class="detail-val" id="det-qty"></div></div>
+        <div class="detail-row"><div class="detail-label">Total Price</div><div class="detail-val" style="color: var(--bbc-blue); font-weight: 800;">GHS <span id="det-price"></span></div></div>
+      </div>
+      
+      <!-- Specifications -->
+      <div class="detail-card" style="grid-column: 1 / -1;" id="det-specs-card">
+        <h3 style="margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px; font-size: 1.1rem;">Specifications</h3>
+        <div id="det-extra-data" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"></div>
+        <div style="margin-top: 15px;" id="det-instructions-wrapper">
+          <div class="detail-label">Instructions</div>
+          <p id="det-instructions" style="background: #f8f9fa; padding: 10px; border-radius: 4px; font-size: 0.9rem; margin: 0; white-space: pre-wrap;"></p>
+        </div>
+      </div>
+
+      <!-- Attachment Section -->
+      <div class="detail-card" style="grid-column: 1 / -1;" id="det-attachment-card">
+        <h3 style="margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px; font-size: 1.1rem;">Design/Attachment</h3>
+        <div id="det-attachment-content"></div>
+      </div>
+
+      <!-- Chat Board -->
+      <div class="detail-card" style="grid-column: 1 / -1;">
+        <h3 style="margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px; font-size: 1.1rem;">Chat with Customer</h3>
+        <div class="chat-box" id="admin-chat-board"></div>
+        <form onsubmit="sendStaffChat(event)" style="display: flex; gap: 10px;">
+          <input type="text" id="staff-chat-input" class="form-control" placeholder="Type a message to the customer..." required style="flex: 1;">
+          <button type="submit" id="staff-chat-btn" class="btn btn--primary" style="padding: 10px 20px;">Send</button>
+        </form>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    let activeOrders = [];
+    let activeWorkers = [];
+    let currentActiveOrder = null;
+    let isAdmin = false;
+    let videoStream = null;
+    let photoBlob = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedUser = localStorage.getItem('bbc_staff_user');
+      if (savedUser) {
+        isAdmin = (localStorage.getItem('bbc_is_admin') === 'true');
+        showDashboard(savedUser);
+      }
+    });
+
+    function togglePassword(inputId, iconElement) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        iconElement.innerText = '🙈';
+      } else {
+        input.type = 'password';
+        iconElement.innerText = '👁️';
+      }
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      const btn = document.getElementById('login-btn');
+      btn.innerHTML = 'Logging in...';
+      btn.disabled = true;
+
+      const formData = new FormData();
+      formData.append('action', 'bbc_staff_login');
+      formData.append('username', document.getElementById('wp-username').value);
+      formData.append('password', document.getElementById('wp-password').value);
+
+      try {
+        const res = await fetch('http://localhost:8080/wp-admin/admin-ajax.php', { method: 'POST', credentials: 'include', body: formData });
+        const data = await res.json();
+        
+        if (data.success) {
+          isAdmin = data.data.is_admin;
+          localStorage.setItem('bbc_staff_user', data.data.username);
+          localStorage.setItem('bbc_is_admin', isAdmin);
+          showDashboard(data.data.username);
+        } else {
+          alert('Login failed: ' + data.data.message);
+        }
+      } catch (err) {
+        alert('Network error during login.');
+      } finally {
+        btn.innerHTML = 'Log In';
+        btn.disabled = false;
+      }
+    }
+
+    function showDashboard(username) {
+      document.getElementById('login-view').style.display = 'none';
+      document.getElementById('dashboard-view').style.display = 'flex';
+      document.getElementById('logged-user').textContent = username;
+      
+      if (isAdmin) {
+        document.getElementById('tab-workers').style.display = 'block';
+      }
+
+      fetchOrders();
+      if (!orderPollInterval) {
+        orderPollInterval = setInterval(() => fetchOrders(true), 15000);
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('bbc_staff_user');
+      localStorage.removeItem('bbc_is_admin');
+      document.getElementById('login-view').style.display = 'flex';
+      document.getElementById('dashboard-view').style.display = 'none';
+      document.getElementById('login-form').reset();
+      stopCamera();
+      if (orderPollInterval) {
+        clearInterval(orderPollInterval);
+        orderPollInterval = null;
+      }
+    }
+
+    function switchSidebarTab(tab) {
+      document.getElementById('tab-orders').className = 'tab-btn' + (tab === 'orders' ? ' active' : '');
+      document.getElementById('tab-workers').className = 'tab-btn' + (tab === 'workers' ? ' active' : '');
+      
+      document.getElementById('orders-sidebar-content').style.display = tab === 'orders' ? 'block' : 'none';
+      document.getElementById('workers-sidebar-content').style.display = tab === 'workers' ? 'block' : 'none';
+
+      document.getElementById('main-placeholder').style.display = 'block';
+      document.getElementById('order-details-container').style.display = 'none';
+      document.getElementById('worker-details-container').style.display = 'none';
+      document.getElementById('worker-registration-container').style.display = 'none';
+
+      if (tab === 'workers') {
+        fetchWorkers();
+      }
+    }
+
+    /* === ORDERS LOGIC === */
+    let orderPollInterval = null;
+
+    async function fetchOrders(silent = false) {
+      const container = document.getElementById('orders-container');
+      if (!silent) {
+        container.innerHTML = '<div style="padding: 15px; text-align: center; color: #888;">Loading orders...</div>';
+      }
+      
+      const formData = new FormData();
+      formData.append('action', 'bbc_get_all_orders');
+      
+      try {
+        const res = await fetch('http://localhost:8080/wp-admin/admin-ajax.php', { method: 'POST', credentials: 'include', body: formData });
+        const data = await res.json();
+        
+        if (data.success) {
+          activeOrders = data.data.orders;
+          renderOrderList();
+          if (currentActiveOrder) {
+            const updated = activeOrders.find(o => o.id === currentActiveOrder.id);
+            if (updated) {
+              currentActiveOrder = updated;
+              const statusSelect = document.getElementById('status-select');
+              if (statusSelect && statusSelect.value !== updated.status) {
+                statusSelect.value = updated.status;
+              }
+              renderStaffChat(updated.messages);
+            }
+          }
+        } else {
+          container.innerHTML = '<div style="padding: 15px; color: red;">Failed to load orders.</div>';
+          if (data.data.message === 'Unauthorized') logout();
+        }
+      } catch (e) {
+        if (!silent) {
+          container.innerHTML = `<div style="padding: 15px; color: red;">Error: ${e.message || e}</div>`;
+        }
+      }
+    }
+
+    function getStatusClass(status) {
+      const s = status.toLowerCase();
+      if (s === 'completed') return 'status-completed';
+      if (s === 'processing') return 'status-processing';
+      if (s === 'cancelled') return 'status-cancelled';
+      return 'status-pending';
+    }
+
+    function renderOrderList() {
+      const container = document.getElementById('orders-container');
+      container.innerHTML = '';
+      if (activeOrders.length === 0) {
+        container.innerHTML = '<div style="padding: 15px; text-align: center; color: #888;">No orders found.</div>';
+        return;
+      }
+      activeOrders.forEach(order => {
+        const div = document.createElement('div');
+        div.className = 'order-item' + (currentActiveOrder && currentActiveOrder.id === order.id ? ' active' : '');
+        div.onclick = () => viewOrder(order.id);
+        const dateStr = new Date(order.date).toLocaleDateString();
+        div.innerHTML = `
+          <div class="order-meta">
+            <span class="order-id">#${order.id}</span>
+            <span class="status-badge ${getStatusClass(order.status)}">${order.status}</span>
+          </div>
+          <div class="order-title">${order.title}</div>
+          <div class="order-meta">
+            <span>${order.customer_name}</span>
+            <span>${dateStr}</span>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function viewOrder(id) {
+      document.getElementById('main-placeholder').style.display = 'none';
+      document.getElementById('worker-registration-container').style.display = 'none';
+      const container = document.getElementById('order-details-container');
+      container.style.display = 'block';
+
+      const order = activeOrders.find(o => o.id === id);
+      if (!order) return;
+      currentActiveOrder = order;
+      renderOrderList(); // update active class
+
+      const tmpl = document.getElementById('order-detail-template').content.cloneNode(true);
+      container.innerHTML = '';
+      container.appendChild(tmpl);
+
+      document.getElementById('det-title').textContent = order.title;
+      document.getElementById('det-id').textContent = '#' + order.id;
+      document.getElementById('status-select').value = order.status;
+      document.getElementById('det-cname').textContent = order.customer_name;
+      document.getElementById('det-cphone').textContent = order.customer_phone;
+      document.getElementById('det-cnetwork').textContent = order.payment_network;
+      document.getElementById('det-product').textContent = order.product;
+      document.getElementById('det-qty').textContent = order.quantity;
+      document.getElementById('det-price').textContent = order.total_price;
+
+      const specsContainer = document.getElementById('det-extra-data');
+      if (Object.keys(order.extra_data).length > 0) {
+        for (const [key, val] of Object.entries(order.extra_data)) {
+          specsContainer.innerHTML += `<div class="detail-row"><div class="detail-label">${key}</div><div class="detail-val">${val}</div></div>`;
+        }
+      } else {
+        specsContainer.innerHTML = '<div style="color: #888; font-size: 0.9rem;">No specific options selected.</div>';
+      }
+
+      if (order.instructions) {
+        document.getElementById('det-instructions-wrapper').style.display = 'block';
+        document.getElementById('det-instructions').textContent = order.instructions;
+      } else {
+        document.getElementById('det-instructions-wrapper').style.display = 'none';
+      }
+
+      const attContent = document.getElementById('det-attachment-content');
+      if (order.attachment_url) {
+        document.getElementById('det-attachment-card').style.display = 'block';
+        if (order.attachment_url.toLowerCase().endsWith('.pdf')) {
+          attContent.innerHTML = `<a href="${order.attachment_url}" target="_blank" class="btn btn--outline-blue" style="display: inline-block;">View PDF Document</a>`;
+        } else {
+          attContent.innerHTML = `<a href="${order.attachment_url}" target="_blank"><img src="${order.attachment_url}" style="max-width: 100%; max-height: 400px; border-radius: 8px; border: 1px solid #eee;"></a>`;
+        }
+      } else {
+        document.getElementById('det-attachment-card').style.display = 'none';
+      }
+
+      renderStaffChat(order.messages);
+    }
+
+    function renderStaffChat(messages) {
+      const board = document.getElementById('admin-chat-board');
+      board.innerHTML = '';
+      if (!messages || messages.length === 0) {
+        board.innerHTML = '<p style="text-align: center; color: #aaa; margin: auto;">No messages.</p>';
+        return;
+      }
+      messages.forEach(msg => {
+        const isWorker = (msg.sender === 'worker');
+        board.insertAdjacentHTML('beforeend', `
+          <div class="chat-msg ${isWorker ? 'chat-worker' : 'chat-customer'}">
+            <div class="chat-meta">${isWorker ? 'You (Worker)' : 'Customer'} - ${msg.time}</div>
+            <div>${msg.message}</div>
+          </div>
+        `);
+      });
+      board.scrollTop = board.scrollHeight;
+    }
+
+    async function updateStatus(newStatus) {
+      if (!currentActiveOrder) return;
+      const formData = new FormData();
+      formData.append('action', 'bbc_update_order_status_ajax');
+      formData.append('order_id', currentActiveOrder.id);
+      formData.append('status', newStatus);
+      try {
+        const res = await fetch('http://localhost:8080/wp-admin/admin-ajax.php', { method: 'POST', credentials: 'include', body: formData });
+        const data = await res.json();
+        if (data.success) fetchOrders();
+        else alert('Failed to update status');
+      } catch (e) { alert('Network error'); }
+    }
+
+    async function sendStaffChat(event) {
+      event.preventDefault();
+      if (!currentActiveOrder) return;
+      const input = document.getElementById('staff-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const btn = document.getElementById('staff-chat-btn');
+      btn.disabled = true;
+
+      const formData = new FormData();
+      formData.append('action', 'bbc_staff_send_chat_ajax');
+      formData.append('order_id', currentActiveOrder.id);
+      formData.append('message', text);
+
+      try {
+        const res = await fetch('http://localhost:8080/wp-admin/admin-ajax.php', { method: 'POST', credentials: 'include', body: formData });
+        const data = await res.json();
+        if (data.success) {
+          currentActiveOrder.messages = data.data.messages;
+          renderStaffChat(data.data.messages);
+          input.value = '';
+        } else { alert('Failed to send message.'); }
+      } catch (e) { alert('Network error'); } 
+      finally { btn.disabled = false; }
+    }
+
+    /* === WORKERS LOGIC === */
+    async function fetchWorkers() {
+      const container = document.getElementById('workers-container');
+      container.innerHTML = 'Loading...';
+      const fd = new FormData();
+      fd.append('action', 'bbc_admin_get_workers');
+      try {
+        const res = await fetch('http://localhost:8080/wp-admin/admin-ajax.php', { method: 'POST', credentials: 'include', body: fd });
+        const data = await res.json();
+        if (data.success) {
+          activeWorkers = data.data.workers;
+          container.innerHTML = '';
+          if(activeWorkers.length === 0) {
+            container.innerHTML = '<p style="color:#888;">No workers registered.</p>';
+            return;
+          }
+          activeWorkers.forEach(w => {
+            container.innerHTML += `
+              <div class="worker-card" onclick="viewWorker(${w.id})" style="cursor: pointer; border: 1px solid #eee; padding: 10px; margin-bottom: 10px; border-radius: 8px; background: white; transition: box-shadow 0.2s;">
+                <div>
+                  <div style="font-weight:bold; color:var(--bbc-blue);">${w.name} (@${w.username})</div>
+                  <div style="font-size:0.8rem; color:#666; font-weight:600; text-transform:uppercase; margin-bottom:5px;">${w.job_title}</div>
+                  <div style="font-size:0.8rem; color:#666;">Phone: ${w.phone}</div>
+                  <div style="font-size:0.8rem; color:#666;">ID: ${w.ghana_card}</div>
+                </div>
+              </div>
+            `;
+          });
+        }
+      } catch(e) {}
+    }
+
+    function showWorkerRegistration() {
+      document.getElementById('main-placeholder').style.display = 'none';
+      document.getElementById('order-details-container').style.display = 'none';
+      document.getElementById('worker-details-container').style.display = 'none';
+      document.getElementById('worker-registration-container').style.display = 'block';
+    }
+
+    function viewWorker(id) {
+      const worker = activeWorkers.find(w => w.id === id);
+      if (!worker) return;
+      
+      document.getElementById('main-placeholder').style.display = 'none';
+      document.getElementById('order-details-container').style.display = 'none';
+      document.getElementById('worker-registration-container').style.display = 'none';
+      
+      const container = document.getElementById('worker-details-container');
+      container.style.display = 'block';
+      
+      container.innerHTML = `
+        <div class="detail-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+            <div>
+              <h2 style="margin: 0 0 5px 0; color: var(--bbc-blue);">${worker.name}</h2>
+              <span class="order-id">@${worker.username} &middot; ${worker.job_title}</span>
+            </div>
+            <div>
+              <button onclick="deleteWorker(${worker.id}, '${worker.name}')" class="btn" style="background: #ef4444; color: white; border: none; padding: 8px 15px; border-radius: 6px; font-weight: bold; cursor: pointer;">Delete Worker</button>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+              <h3 style="font-size: 1.1rem; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-top: 0;">Contact Details</h3>
+              <div class="detail-row"><div class="detail-label">Email</div><div class="detail-val">${worker.email}</div></div>
+              <div class="detail-row"><div class="detail-label">Phone</div><div class="detail-val">${worker.phone}</div></div>
+              <div class="detail-row"><div class="detail-label">Ghana Card</div><div class="detail-val">${worker.ghana_card}</div></div>
+            </div>
+            
+            <div>
+              <h3 style="font-size: 1.1rem; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-top: 0;">Documents</h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div>
+                  <div style="font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; color: #666;">Passport Photo</div>
+                  ${worker.passport_url ? `<img src="${worker.passport_url}" style="width: 100%; border-radius: 8px; border: 1px solid #eee;">` : '<div style="padding: 20px; background: #f8f9fa; border-radius: 8px; text-align: center; color: #999; font-size: 0.8rem;">No Photo</div>'}
+                </div>
+                <div>
+                  <div style="font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; color: #666;">Ghana Card Scan</div>
+                  ${worker.ghana_card_url ? (worker.ghana_card_url.endsWith('.pdf') ? `<a href="${worker.ghana_card_url}" target="_blank" style="display: block; padding: 20px; background: #eff6ff; color: var(--bbc-blue); text-align: center; border-radius: 8px; text-decoration: none; font-weight: bold; border: 1px solid #bfdbfe;">View PDF Document</a>` : `<a href="${worker.ghana_card_url}" target="_blank"><img src="${worker.ghana_card_url}" style="width: 100%; border-radius: 8px; border: 1px solid #eee;"></a>`) : '<div style="padding: 20px; background: #f8f9fa; border-radius: 8px; text-align: center; color: #999; font-size: 0.8rem;">No Scan</div>'}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function deleteWorker(id, name) {
+      if (!confirm(`Are you absolutely sure you want to permanently delete the worker: ${name}?\n\nThis action cannot be undone.`)) return;
+      
+      const formData = new FormData();
+      formData.append('action', 'bbc_admin_delete_worker');
+      formData.append('user_id', id);
+      
+      try {
+        const res = await fetch('http://localhost:8080/wp-admin/admin-ajax.php', { method: 'POST', credentials: 'include', body: formData });
+        const data = await res.json();
+        if (data.success) {
+          alert('Worker deleted successfully.');
+          document.getElementById('worker-details-container').style.display = 'none';
+          document.getElementById('main-placeholder').style.display = 'block';
+          fetchWorkers();
+        } else {
+          alert('Failed to delete worker: ' + data.data.message);
+        }
+      } catch (err) {
+        alert('Network error.');
+      }
+    }
+
+    /* WEBCAM LOGIC */
+    async function startCamera() {
+      const video = document.getElementById('webcam-video');
+      try {
+        videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+        video.srcObject = videoStream;
+        document.getElementById('btn-start-cam').style.display = 'none';
+        document.getElementById('btn-take-snap').style.display = 'inline-block';
+      } catch (err) {
+        alert("Camera access denied or unavailable.");
+      }
+    }
+
+    function stopCamera() {
+      if (videoStream) {
+        videoStream.getTracks().forEach(track => track.stop());
+        videoStream = null;
+      }
+    }
+
+    function takeSnapshot() {
+      const video = document.getElementById('webcam-video');
+      const canvas = document.getElementById('snapshot-canvas');
+      const context = canvas.getContext('2d');
+      
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      
+      canvas.toBlob((blob) => {
+        photoBlob = blob;
+      }, 'image/jpeg', 0.85);
+
+      document.getElementById('camera-wrapper').style.display = 'none';
+      document.getElementById('snapshot-wrapper').style.display = 'block';
+      stopCamera();
+    }
+
+    function retakePhoto() {
+      photoBlob = null;
+      document.getElementById('snapshot-wrapper').style.display = 'none';
+      document.getElementById('camera-wrapper').style.display = 'block';
+      startCamera();
+    }
+
+    async function submitWorkerRegistration(event) {
+      event.preventDefault();
+      
+      if (!photoBlob) {
+        alert("Please take a live passport photo.");
+        return;
+      }
+
+      const btn = document.getElementById('w-submit-btn');
+      btn.innerHTML = 'Registering...';
+      btn.disabled = true;
+
+      const fd = new FormData();
+      fd.append('action', 'bbc_admin_register_worker');
+      fd.append('full_name', document.getElementById('w-name').value);
+      fd.append('phone', document.getElementById('w-phone').value);
+      fd.append('email', document.getElementById('w-email').value);
+      fd.append('username', document.getElementById('w-user').value);
+      fd.append('password', document.getElementById('w-pass').value);
+      fd.append('ghana_card', document.getElementById('w-ghana-id').value);
+      
+      fd.append('account_type', document.getElementById('w-role').value);
+      fd.append('job_title', document.getElementById('w-job-title').value);
+      
+      const fileInput = document.getElementById('w-ghana-file');
+      if(fileInput.files[0]) fd.append('ghana_card_file', fileInput.files[0]);
+      
+      // Append webcam snapshot
+      fd.append('passport_photo', photoBlob, 'passport_' + document.getElementById('w-user').value + '.jpg');
+
+      try {
+        const res = await fetch('http://localhost:8080/wp-admin/admin-ajax.php', { method: 'POST', credentials: 'include', body: fd });
+        const data = await res.json();
+        
+        if (data.success) {
+          const overlay = document.getElementById('reg-success-overlay');
+          overlay.classList.add('active');
+          setTimeout(() => { overlay.classList.remove('active'); }, 3000);
+          document.getElementById('worker-reg-form').reset();
+          retakePhoto();
+          stopCamera();
+          document.getElementById('camera-wrapper').style.display = 'block';
+          document.getElementById('snapshot-wrapper').style.display = 'none';
+          document.getElementById('btn-start-cam').style.display = 'inline-block';
+          document.getElementById('btn-take-snap').style.display = 'none';
+          photoBlob = null;
+          fetchWorkers(); // Refresh list
+        } else {
+          alert('Registration failed: ' + data.data.message);
+        }
+      } catch(e) {
+        alert('Network error.');
+      } finally {
+        btn.innerHTML = 'Register Worker';
+        btn.disabled = false;
+      }
+    }
+  </script>
+  <style>
+  .success-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+      background: rgba(255,255,255,0.95); z-index: 999999; 
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: all 0.3s ease;
+  }
+  .success-overlay.active { opacity: 1; visibility: visible; }
+  .checkmark-circle {
+      width: 100px; height: 100px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: #22c55e; color: white; font-size: 50px;
+      box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3);
+      transform: scale(0);
+  }
+  .success-overlay.active .checkmark-circle {
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  @keyframes popIn {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+  }
+  </style>
+  <div id="reg-success-overlay" class="success-overlay">
+    <div class="checkmark-circle">✓</div>
+    <h2 style="color: #22c55e; margin-top: 20px; font-size: 2rem;">Successfully Registered!</h2>
+    <p style="color: #64748b; font-size: 1.1rem;">The worker record has been securely saved.</p>
+  </div>
+</body>
+</html>

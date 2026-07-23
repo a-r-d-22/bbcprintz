@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Goods | B.B.C PRINTZ</title>
+<link rel="icon" type="image/png" href="wp-content/themes/bbcprintz/assets/img/logo-circle.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+/* Core Styles from preview */
+:root {
+  --bbc-blue:        #0033A0;
+  --bbc-red:         #E31B23;
+  --bbc-navy:        #1A1A2E;
+  --bbc-charcoal:    #333333;
+  --bbc-white:       #FFFFFF;
+  --bbc-off-white:   #F7F8FA;
+  --bbc-gray-200:    #e2e4e9;
+  --bbc-gray-500:    #6b7280;
+  --bbc-gradient-hero: linear-gradient(135deg, var(--bbc-navy) 0%, #002070 60%, var(--bbc-blue) 100%);
+  --bbc-gradient-cta:  linear-gradient(135deg, var(--bbc-red) 0%, #b81118 100%);
+  --font-heading: 'Outfit', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --space-sm: 0.5rem; --space-md: 1rem; --space-lg: 1.5rem; --space-xl: 2rem; --space-2xl: 3rem;
+  --radius-sm: 6px; --radius-md: 10px; --radius-xl: 24px; --radius-full: 9999px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); line-height: 1.7; color: var(--bbc-charcoal); background: var(--bbc-white); }
+a { text-decoration: none; color: var(--bbc-blue); }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; color: var(--bbc-navy); }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-lg); }
+.section-padding { padding: 4rem 0; }
+.text-center { text-align: center; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: 0.8rem 1.8rem; border: none; border-radius: var(--radius-full); font-family: var(--font-heading); font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 0.04em; }
+.btn--primary { background: var(--bbc-gradient-cta); color: var(--bbc-white); box-shadow: var(--shadow-sm); }
+.btn--primary:hover { opacity: 0.9; color: white; }
+
+/* Header/TopBar */
+.topbar { background: var(--bbc-navy); color: rgba(255,255,255,0.85); font-size: 0.82rem; padding: 10px 0; }
+.site-header { background: var(--bbc-white); padding: 15px 0; box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 1000; }
+.site-header .container { display: flex; justify-content: space-between; align-items: center; }
+.site-logo img { height: 50px; }
+.main-nav ul { list-style: none; display: flex; gap: 5px; align-items: center; }
+.main-nav a { padding: 0.55rem 1rem; color: var(--bbc-navy); font-family: var(--font-heading); font-weight: 600; }
+.main-nav .active a { color: var(--bbc-red); }
+
+/* Hero */
+.page-hero { background: var(--bbc-gradient-hero); color: white; padding: 4rem 0; text-align: center; }
+.page-hero h1 { color: white; font-size: 2.5rem; margin-bottom: 1rem; }
+.page-hero p { opacity: 0.8; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+/* Form Styles */
+.order-section { background: var(--bbc-off-white); }
+.order-card { background: white; border-radius: var(--radius-xl); padding: var(--space-2xl); box-shadow: var(--shadow-lg); border: 1px solid var(--bbc-gray-200); margin-bottom: var(--space-2xl); }
+.order-card h3 { margin-bottom: var(--space-sm); }
+.order-card p { color: var(--bbc-gray-500); margin-bottom: var(--space-lg); font-size: 0.95rem; }
+.form-group { margin-bottom: 1rem; text-align: left; }
+.form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+.form-control { width: 100%; padding: 12px; border: 1px solid var(--bbc-gray-200); border-radius: var(--radius-sm); font-family: var(--font-body); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+@media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* Catalog List View */
+.catalog-grid { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 3rem; }
+.catalog-card { background: var(--bbc-white); border: 1px solid var(--bbc-gray-200); border-radius: var(--radius-md); padding: 1.2rem 1.5rem; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.3s ease; display: flex; flex-direction: row; align-items: center; justify-content: space-between; cursor: pointer; }
+.catalog-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--bbc-blue); }
+.catalog-card h4 { font-size: 1.1rem; margin-bottom: 0; color: var(--bbc-navy); display: flex; align-items: center; flex: 1; }
+.catalog-card .btn { width: auto; padding: 0.6rem 1.5rem; font-size: 0.9rem; flex-shrink: 0; margin-left: 1rem; }
+@media (max-width: 500px) {
+  .catalog-card { flex-direction: column; text-align: center; gap: 1rem; }
+  .catalog-card h4 { justify-content: center; margin-bottom: 0.5rem; }
+  .catalog-card .btn { width: 100%; margin-left: 0; }
+}
+.universal-form { display: none; max-width: 800px; margin: 0 auto 3rem auto; animation: slideUp 0.4s ease forwards; scroll-margin-top: 100px; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.search-filter { max-width: 600px; margin: 0 auto 2rem auto; }
+.search-input { width: 100%; padding: 0.8rem 1.2rem; font-size: 1rem; border: 2px solid var(--bbc-gray-200); border-radius: var(--radius-full); transition: border-color 0.3s; }
+.search-input:focus { outline: none; border-color: var(--bbc-blue); }
+
+
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="container" style="display:flex; justify-content:space-between;">
+    <div>0247666426 / 0548068470 | bbcprintzfiapre@gmail.com</div>
+    <div>Quality at Affordable Price</div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container">
+    <a href="preview.html" class="site-logo">
+      <img src="wp-content/themes/bbcprintz/assets/img/logo.jpg" alt="B.B.C PRINTZ">
+    </a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="preview.html">Home</a></li>
+        <li class="active"><a href="order.html">Order Goods</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Place Your Order</h1>
+    <p>Select the service you need below, fill out the form, upload your designs, and complete your payment via ExpressPay safely and securely.</p>
+  </div>
+</section>
+
+<!-- Forms -->
+<section class="order-section section-padding">
+  <div class="container">
+
+    <button id="see-products-btn" class="btn btn-primary" onclick="toggleCatalog()" style="display: flex; align-items: center; justify-content: center; width: 100%; max-width: 600px; margin: 0 auto 2rem auto; padding: 1rem; font-size: 1.2rem; background: var(--bbc-blue); color: white; font-weight: bold;">
+      <img src="wp-content/themes/bbcprintz/assets/img/user_cart.png" alt="Cart" style="height: 30px; margin-right: 10px; border-radius: 4px;"> See Products
+    </button>
+
+    <div id="catalog-container" style="display: none; max-width: 600px; margin: 0 auto;">
+      <div class="search-filter" data-aos="fade-down" style="margin-bottom: 1rem; position: relative;">
+        <img src="wp-content/themes/bbcprintz/assets/img/search_icon.png" alt="Search" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); height: 20px; pointer-events: none;">
+        <input type="text" id="product-search" class="search-input" placeholder="Filter products by name..." autocomplete="off" style="padding-left: 45px;">
+      </div>
+
+      <!-- The Product Catalog Grid -->
+      <div id="catalog-grid" class="catalog-grid" data-aos="fade-up" style="max-height: 500px; overflow-y: auto; padding-right: 10px;"></div>
+    </div>
+
+    <!-- Generic Universal Order Form -->
+    <div id="universal-order-form" class="order-card universal-form">
+      <h3 id="selected-product-title">Order Details</h3>
+      <p>Fill out the specifications for your selected product.</p>
+      <form id="generic-form" onsubmit="submitOrder(event)">
+        
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="generic-name" class="form-control" placeholder="Your Full Name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number (for SMS & Payment)</label>
+            <input type="tel" id="generic-phone" class="form-control phone-input" placeholder="e.g. 024XXXXXXX" required data-target="generic-network">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" id="universal-qty" class="form-control" placeholder="How many do you need?" required min="1" oninput="calculatePrice()">
+          </div>
+          <div class="form-group" id="size-dimension-wrapper">
+            <label>Preferred Size / Dimensions</label>
+            <!-- Generic Input -->
+            <input type="text" id="generic-size" class="form-control" placeholder="e.g., A4, 5x3 ft, etc. (Optional)">
+            
+            <!-- Dynamic Calculator Inputs (Hidden by default) -->
+            <div id="calculator-inputs" style="display: none; margin-top: 10px; background: var(--bbc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--bbc-gray-200);">
+              <label style="font-size: 0.85rem; color: var(--bbc-gray-500); margin-bottom: 8px;">Enter dimensions to calculate price (4.5 GHS / sq ft)</label>
+              <div style="display: flex; gap: 10px; align-items: center;">
+                <input type="number" id="calc-length" class="form-control" placeholder="Length" min="0" step="0.1" style="flex: 1;">
+                <span style="color: var(--bbc-gray-500);">X</span>
+                <input type="number" id="calc-width" class="form-control" placeholder="Width" min="0" step="0.1" style="flex: 1;">
+                <select id="calc-unit" class="form-control" style="flex: 0.7;">
+                  <option value="ft">Feet (ft)</option>
+                  <option value="in">Inches (in)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Envelopes specific options (Hidden by default) -->
+        <div id="envelopes-options" style="display: none; background: var(--bbc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--bbc-gray-200); margin-bottom: 1rem;">
+          <div class="form-group">
+            <label>Do you have a design ready?</label>
+            <select id="env-has-design" class="form-control" onchange="toggleEnvDesignOptions(); calculatePrice();">
+              <option value="yes">Yes, I have a design</option>
+              <option value="no">No, I don't have a design</option>
+            </select>
+          </div>
+          
+          <div id="env-color-options" class="form-group">
+            <label>Print Type</label>
+            <select id="env-print-type" class="form-control" onchange="calculatePrice()">
+              <option value="colored">Colored (2 GHS each)</option>
+              <option value="bw">Black & White (1 GHS each)</option>
+            </select>
+          </div>
+          
+          <div id="env-no-design-options" style="display: none;">
+            <p style="color: var(--bbc-red); font-size: 0.9rem; margin-bottom: 10px;">* A design fee of 35 GHS will be added to your order. We will send the design details to your WhatsApp for confirmation.</p>
+            <div class="form-group">
+              <label>WhatsApp Number for Design Confirmation</label>
+              <input type="tel" id="env-whatsapp" class="form-control" placeholder="e.g. 024XXXXXXX">
+            </div>
+          </div>
+        </div>
+        
+        <script>
+          function toggleEnvDesignOptions() {
+            const hasDesign = document.getElementById('env-has-design').value;
+            const noDesignOptions = document.getElementById('env-no-design-options');
+            const whatsappInput = document.getElementById('env-whatsapp');
+            if (hasDesign === 'no') {
+              noDesignOptions.style.display = 'block';
+              whatsappInput.setAttribute('required', 'true');
+            } else {
+              noDesignOptions.style.display = 'none';
+              whatsappInput.removeAttribute('required');
+            }
+          }
+        </script>
+
+        <!-- Invitations specific options (Hidden by default) -->
+        <div id="invitation-options" style="display: none; background: var(--bbc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--bbc-gray-200); margin-bottom: 1rem;">
+          <div class="form-group">
+            <label>Select Invitation Size</label>
+            <select id="inv-size" class="form-control" onchange="calculatePrice()">
+              <option value="a4-booklet">A4 Booklet (7 GHS each)</option>
+              <option value="a5">A5 (4 GHS each)</option>
+              <option value="4x8">Smaller (4x8 inches) (3 GHS each)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Do you have a design ready?</label>
+            <select id="inv-has-design" class="form-control" onchange="toggleInvDesignOptions(); calculatePrice();">
+              <option value="yes">Yes, I have a design</option>
+              <option value="no">No, I don't have a design</option>
+            </select>
+          </div>
+          
+          <div id="inv-no-design-options" style="display: none;">
+            <p style="color: var(--bbc-red); font-size: 0.9rem; margin-bottom: 10px;">* A design fee of 45 GHS will be added. You can write your details on paper, snap a picture, and upload it below. We will design it and send to your WhatsApp for confirmation.</p>
+            <div class="form-group">
+              <label>WhatsApp Number for Design Confirmation</label>
+              <input type="tel" id="inv-whatsapp" class="form-control" placeholder="e.g. 024XXXXXXX">
+            </div>
+          </div>
+        </div>
+        
+        <script>
+          function toggleInvDesignOptions() {
+            const hasDesign = document.getElementById('inv-has-design').value;
+            const noDesignOptions = document.getElementById('inv-no-design-options');
+            const whatsappInput = document.getElementById('inv-whatsapp');
+            const fileUploadLabel = document.getElementById('file-upload-label');
+            if (hasDesign === 'no') {
+              noDesignOptions.style.display = 'block';
+              whatsappInput.setAttribute('required', 'true');
+              if (fileUploadLabel) fileUploadLabel.textContent = 'Upload Image of Written Details (Required for design)';
+            } else {
+              noDesignOptions.style.display = 'none';
+              whatsappInput.removeAttribute('required');
+              if (fileUploadLabel) fileUploadLabel.textContent = 'Upload Design/Artwork (Optional)';
+            }
+          }
+        </script>
+
+        <!-- T-Shirt specific options (Hidden by default) -->
+        <div id="tshirt-options" style="display: none; background: var(--bbc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--bbc-gray-200); margin-bottom: 1rem;">
+          <div class="form-group">
+            <label>Material / Type</label>
+            <select id="tshirt-type" class="form-control" onchange="calculatePrice()">
+              <option value="cotton">Normal Cotton Shirt (60 GHS)</option>
+              <option value="jersey">Jersey Type (50 GHS)</option>
+              <option value="lacoste">Lacoste (70 GHS)</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 15px;">
+            <div class="form-group" style="flex: 1;">
+              <label>Demographic</label>
+              <select id="tshirt-demographic" class="form-control" onchange="calculatePrice()">
+                <option value="adult">Adult</option>
+                <option value="kid">Kid</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <label>Size</label>
+              <select id="tshirt-size" class="form-control" onchange="calculatePrice()">
+                <option value="S">Small</option>
+                <option value="M">Medium</option>
+                <option value="L">Large</option>
+                <option value="XL">Extra Large</option>
+                <option value="2XL">2XL</option>
+                <option value="3XL">3XL</option>
+              </select>
+            </div>
+          </div>
+          <p style="color: var(--bbc-blue); font-size: 0.9rem; margin-top: 5px; font-weight: 600;">* Note: Order 50 copies or above to get a 15% discount!</p>
+        </div>
+
+        <!-- Picture Frame specific options (Hidden by default) -->
+        <div id="frame-options" style="display: none; background: var(--bbc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--bbc-gray-200); margin-bottom: 1rem;">
+          <div class="form-group">
+            <label>Select Frame Size</label>
+            <select id="frame-size" class="form-control" onchange="toggleFrameOptions(); calculatePrice();">
+              <option value="a4">A4 (70.00 GHS each)</option>
+              <option value="a3">A3 (120.00 GHS each)</option>
+              <option value="a2">A2 (180.00 GHS each)</option>
+              <option value="custom">Custom Size</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Poster specific options (Hidden by default) -->
+        <div id="poster-options" style="display: none; background: var(--bbc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--bbc-gray-200); margin-bottom: 1rem;">
+          <div class="form-group">
+            <label>Select Poster Size</label>
+            <select id="poster-size" class="form-control" onchange="togglePosterOptions(); calculatePrice();">
+              <option value="a4">A4 (2.50 GHS each)</option>
+              <option value="a3">A3 (5.00 GHS each)</option>
+              <option value="a2">A2 (10.00 GHS each)</option>
+              <option value="custom">Custom Size</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-top: 15px;">
+            <label>Do you have a design ready?</label>
+            <select id="poster-has-design" class="form-control" onchange="togglePosterDesignOptions(); calculatePrice();">
+              <option value="yes">Yes, I have a design</option>
+              <option value="no">No, I don't have a design</option>
+            </select>
+          </div>
+          
+          <div id="poster-no-design-options" style="display: none;">
+            <p style="color: var(--bbc-red); font-size: 0.9rem; margin-bottom: 10px;">* A design fee of 90 GHS will be added. You can write your details on paper, snap a picture, and upload it below. We will design it and send to your WhatsApp for confirmation.</p>
+            <div class="form-group">
+              <label>WhatsApp Number for Design Confirmation</label>
+              <input type="tel" id="poster-whatsapp" class="form-control" placeholder="e.g. 024XXXXXXX">
+            </div>
+          </div>
+        </div>
+        <script>
+          function toggleFrameOptions() {
+            const size = document.getElementById('frame-size').value;
+            const sizeWrapper = document.getElementById('size-dimension-wrapper');
+            const calculatorInputs = document.getElementById('calculator-inputs');
+            const genericSizeInput = document.getElementById('generic-size');
+            
+            if (size === 'custom') {
+              sizeWrapper.style.display = 'block';
+              genericSizeInput.style.display = 'none';
+              calculatorInputs.style.display = 'block';
+            } else {
+              sizeWrapper.style.display = 'none';
+            }
+          }
+
+          function togglePosterOptions() {
+            const size = document.getElementById('poster-size').value;
+            const sizeWrapper = document.getElementById('size-dimension-wrapper');
+            const calculatorInputs = document.getElementById('calculator-inputs');
+            const genericSizeInput = document.getElementById('generic-size');
+            
+            if (size === 'custom') {
+              sizeWrapper.style.display = 'block';
+              genericSizeInput.style.display = 'none';
+              calculatorInputs.style.display = 'block';
+            } else {
+              sizeWrapper.style.display = 'none';
+            }
+          }
+
+          function togglePosterDesignOptions() {
+            const hasDesign = document.getElementById('poster-has-design').value;
+            const noDesignOptions = document.getElementById('poster-no-design-options');
+            const whatsappInput = document.getElementById('poster-whatsapp');
+            const fileUploadLabel = document.getElementById('file-upload-label');
+            if (hasDesign === 'no') {
+              noDesignOptions.style.display = 'block';
+              whatsappInput.setAttribute('required', 'true');
+              if (fileUploadLabel) fileUploadLabel.textContent = 'Upload Image of Written Details (Required for design)';
+            } else {
+              noDesignOptions.style.display = 'none';
+              whatsappInput.removeAttribute('required');
+              if (fileUploadLabel) fileUploadLabel.textContent = 'Upload Design/Artwork (Optional)';
+            }
+          }
+        </script>
+
+
+        <div class="form-group">
+          <label>Special Instructions & Specifications</label>
+          <textarea id="generic-instructions" class="form-control" rows="4" placeholder="Please describe exactly what you need printed. Provide color preferences, material types, finishing (e.g. glossy/matte), or any other details..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label id="file-upload-label">Upload Design/Artwork (Optional)</label>
+          <div style="display: flex; gap: 10px; margin-bottom: 5px; position: relative;">
+            <input type="file" name="bbc_order_attachment" class="form-control" id="main-file-upload" accept="image/*,.pdf,.doc,.docx,.cdr,.ai,.psd" style="flex: 1;">
+            
+            <label for="camera-capture" style="cursor: pointer; padding: 12px 15px; margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; flex: 0 0 auto; border: 1px solid var(--bbc-blue); border-radius: var(--radius-sm); color: var(--bbc-blue); background: transparent; font-weight: 600; font-family: var(--font-heading); transition: 0.3s;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h3l2-2h6l2 2h3c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm8 3c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3z"/></svg>
+              <span>Snap Photo</span>
+            </label>
+            <!-- Using opacity 0 and absolute positioning instead of display: none to ensure mobile browsers respect the capture attribute -->
+            <input type="file" name="bbc_order_attachment" id="camera-capture" accept="image/*" capture style="position: absolute; opacity: 0; width: 0.1px; height: 0.1px; z-index: -1;">
+          </div>
+          <small id="file-status-text" style="color: var(--bbc-gray-500); display: block; margin-top: 5px;">Accepted formats: PDF, JPG, PNG, DOCX, CDR. Max size: 20MB.</small>
+        </div>
+
+        <script>
+          const cameraCapture = document.getElementById('camera-capture');
+          const fileStatusText = document.getElementById('file-status-text');
+          if(cameraCapture) {
+            cameraCapture.addEventListener('change', function() {
+              if (this.files && this.files.length > 0) {
+                fileStatusText.textContent = `Attached: 1 Photo Captured from Camera`;
+                fileStatusText.style.color = "var(--bbc-blue)";
+                fileStatusText.style.fontWeight = "600";
+              }
+            });
+          }
+          const mainUpload = document.getElementById('main-file-upload');
+          if(mainUpload) {
+            mainUpload.addEventListener('change', function() {
+              if (this.files && this.files.length > 0) {
+                fileStatusText.textContent = `Attached: ${this.files.length} file(s) selected`;
+                fileStatusText.style.color = "var(--bbc-blue)";
+                fileStatusText.style.fontWeight = "600";
+              }
+            });
+          }
+        </script>
+
+        <hr style="border: none; border-top: 1px solid var(--bbc-gray-200); margin: 2rem 0;">
+
+        <div class="form-group">
+          <label>Payment Network (ExpressPay)</label>
+          <select id="generic-network" class="form-control" required>
+            <option value="" disabled selected>Select Payment Method</option>
+            <option value="mtn-momo">MTN Mobile Money</option>
+            <option value="telecel-cash">Telecel Cash</option>
+            <option value="atmoney">AirtelTigo Money</option>
+            <option value="card">Card Payment</option>
+          </select>
+        </div>
+
+
+        <!-- Dynamic Price Display -->
+        <div id="dynamic-price-container" style="display: none; text-align: center; margin-bottom: 1.5rem; background: #eef2fa; padding: 15px; border-radius: var(--radius-md); border: 2px solid var(--bbc-blue);">
+          <span style="font-size: 0.9rem; color: var(--bbc-gray-500); text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Estimated Cost</span>
+          <div style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; color: var(--bbc-blue); line-height: 1;">
+            GHS <span id="calculated-price">0.00</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary" style="width:100%; padding:15px; font-size:1.1rem; background: linear-gradient(135deg, #1DA851 0%, #158b40 100%);">
+          Pay with ExpressPay
+        </button>
+
+      </form>
+    </div>
+
+    <!-- Divider before specific forms -->
+    <div style="text-align: center; margin: 3rem 0; width: 100%;">
+      <h4 style="color: var(--bbc-gray-500); font-weight: 500;">OR BROWSE SPECIFIC CATEGORIES BELOW</h4>
+    </div>
+
+    <div class="grid-2">
+      
+      <!-- Book Binding Order -->
+      <div class="order-card">
+        <h3>Book Binding (30 Min Queue)</h3>
+        <p>Order professional spiral, perfect, or hardcover binding.</p>
+        <form onsubmit="event.preventDefault(); alert('Order placed!');">
+          <div class="form-group">
+            <input type="text" class="form-control" placeholder="Full Name" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" class="form-control phone-input" placeholder="Phone Number (for SMS)" required data-target="binding-network">
+          </div>
+          <div class="form-group">
+            <select class="form-control" required>
+              <option value="" disabled selected>Select Binding Type</option>
+              <option value="spiral">Spiral Binding</option>
+              <option value="hardcover">Hardcover Binding</option>
+              <option value="perfect">Perfect Binding</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <select id="binding-network" class="form-control" required>
+              <option value="" disabled selected>Payment Network (ExpressPay)</option>
+              <option value="mtn-momo">MTN Mobile Money</option>
+              <option value="telecel-cash">Telecel Cash</option>
+              <option value="atmoney">AirtelTigo Money</option>
+              <option value="card">Card Payment</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary" style="width:100%; padding:15px; font-size:1.1rem; background: linear-gradient(135deg, #1DA851 0%, #158b40 100%);">Pay with ExpressPay</button>
+        </form>
+      </div>
+
+      <!-- Sashes Order -->
+      <div class="order-card">
+        <h3>Custom Sashes & Stoles</h3>
+        <p>Upload your graduation or event sash design.</p>
+        <form onsubmit="event.preventDefault(); alert('Order placed!');">
+          
+          <!-- Basic Info -->
+          <div class="form-group">
+            <input type="text" class="form-control" placeholder="Your Full Name (For the order)" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" class="form-control phone-input" placeholder="Phone Number" required data-target="sash-network">
+          </div>
+          
+          <!-- Sash Details -->
+          <div style="background: var(--bbc-off-white); padding: 15px; border-radius: var(--radius-sm); margin-bottom: 1rem; border: 1px solid var(--bbc-gray-200);">
+            <h4 style="margin-bottom: 10px; font-size: 1rem;">Sash Details</h4>
+            
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Exact Name to print on Sash" required>
+            </div>
+            
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Programme / Course (e.g. BSc. Nursing)" required>
+            </div>
+            
+            <div class="form-group">
+              <input list="ghana-schools" class="form-control" placeholder="Search your School / University" required>
+              <datalist id="ghana-schools">
+                <!-- Bono / Ahafo / Regional -->
+                <option value="Catholic University of Ghana (CUG)">
+                <option value="Sunyani Technical University (STU)">
+                <option value="University of Energy and Natural Resources (UENR)">
+                <option value="Berekum College of Education">
+                <option value="St. Teresa's College of Education">
+                
+                <!-- Major National Universities -->
+                <option value="University of Ghana (UG - Legon)">
+                <option value="Kwame Nkrumah University of Science and Technology (KNUST)">
+                <option value="University of Cape Coast (UCC)">
+                <option value="University of Education, Winneba (UEW)">
+                <option value="University for Development Studies (UDS)">
+                <option value="Ghana Communication Technology University (GCTU)">
+                <option value="University of Mines and Technology (UMaT)">
+                <option value="University of Health and Allied Sciences (UHAS)">
+                
+                <!-- Technical Universities -->
+                <option value="Accra Technical University (ATU)">
+                <option value="Kumasi Technical University (KsTU)">
+                <option value="Takoradi Technical University (TTU)">
+                <option value="Ho Technical University (HTU)">
+                <option value="Koforidua Technical University (KTU)">
+                
+                <!-- General -->
+                <option value="Other (Type your school name)">
+              </datalist>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Upload or Snap Design (PNG/JPG/PDF)</label>
+            <input type="file" name="bbc_order_attachment" accept="image/*, .pdf" class="form-control" required>
+            <small style="color: var(--bbc-gray-500); display: block; margin-top: 5px;">On mobile, this will let you take a photo with your camera or choose from your gallery.</small>
+          </div>
+          <div class="form-group">
+            <select class="form-control" required>
+              <option value="" disabled selected>Select Print Type</option>
+              <option value="dft">DFT Print - 80 GHS</option>
+              <option value="embroidery">Embroidery - 130 GHS</option>
+            </select>
+          </div>
+          
+          <!-- Delivery Section -->
+          <div style="background: #fdfbf7; padding: 15px; border-radius: var(--radius-sm); margin-bottom: 1rem; border: 1px solid #e2dcd2;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <select id="delivery-toggle" class="form-control" required onchange="toggleDelivery()">
+                <option value="" disabled selected>Do you need Delivery?</option>
+                <option value="no">No, I will pick it up (Fiapre)</option>
+                <option value="yes">Yes, deliver it to me</option>
+              </select>
+            </div>
+            
+            <div id="delivery-details" style="display: none; margin-top: 15px; border-top: 1px solid #e2dcd2; padding-top: 15px;">
+              <div class="form-group">
+                <select class="form-control" id="delivery-region">
+                  <option value="" disabled selected>Select Region in Ghana</option>
+                  <option value="Ahafo">Ahafo Region</option>
+                  <option value="Ashanti">Ashanti Region</option>
+                  <option value="Bono">Bono Region</option>
+                  <option value="Bono East">Bono East Region</option>
+                  <option value="Central">Central Region</option>
+                  <option value="Eastern">Eastern Region</option>
+                  <option value="Greater Accra">Greater Accra Region</option>
+                  <option value="Northern">Northern Region</option>
+                  <option value="Oti">Oti Region</option>
+                  <option value="Savannah">Savannah Region</option>
+                  <option value="Upper East">Upper East Region</option>
+                  <option value="Upper West">Upper West Region</option>
+                  <option value="Volta">Volta Region</option>
+                  <option value="Western">Western Region</option>
+                  <option value="Western North">Western North Region</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <input type="text" class="form-control" id="delivery-area" placeholder="Specific Area / Town / Digital Address (GhanaPostGPS)">
+              </div>
+            </div>
+          </div>
+          
+          <script>
+            function toggleDelivery() {
+              const toggle = document.getElementById('delivery-toggle');
+              const details = document.getElementById('delivery-details');
+              const region = document.getElementById('delivery-region');
+              const area = document.getElementById('delivery-area');
+              
+              if (toggle.value === 'yes') {
+                details.style.display = 'block';
+                region.setAttribute('required', 'true');
+                area.setAttribute('required', 'true');
+              } else {
+                details.style.display = 'none';
+                region.removeAttribute('required');
+                area.removeAttribute('required');
+              }
+            }
+          </script>
+
+          <!-- Payment -->
+          <div class="form-group">
+            <select id="sash-network" class="form-control" required>
+              <option value="" disabled selected>Payment Network (ExpressPay)</option>
+              <option value="mtn-momo">MTN Mobile Money</option>
+              <option value="telecel-cash">Telecel Cash</option>
+              <option value="atmoney">AirtelTigo Money</option>
+              <option value="card">Card Payment</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="btn btn--primary" style="width:100%; padding:15px; font-size:1.1rem; background: linear-gradient(135deg, #1DA851 0%, #158b40 100%);">Pay with ExpressPay</button>
+        </form>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- Auto Detect Script for ExpressPay -->
+<script>
+document.querySelectorAll('.phone-input').forEach(input => {
+  input.addEventListener('input', function(e) {
+    const val = e.target.value.replace(/\D/g, ''); 
+    if (val.length >= 3) {
+      const prefix = val.substring(0, 3);
+      const targetId = this.getAttribute('data-target');
+      const networkSelect = document.getElementById(targetId);
+      
+      const mtn = ['024', '025', '053', '054', '055', '059'];
+      const telecel = ['020', '050'];
+      const airteltigo = ['027', '057', '026', '056'];
+      
+      if (mtn.includes(prefix)) {
+        networkSelect.value = 'mtn-momo';
+      } else if (telecel.includes(prefix)) {
+        networkSelect.value = 'telecel-cash';
+      } else if (airteltigo.includes(prefix)) {
+        networkSelect.value = 'atmoney';
+      }
+    }
+  });
+});
+</script>
+
+
+
+
+<script>
+const products = [
+  "Envelopes",
+  "Banners",
+  "Stickers",
+  "Souvenirs",
+  "T-shirts",
+  "Posters",
+  "Picture Frames",
+  "Screen Printing",
+  "Receipts and Invoices",
+  "Thesis",
+  "Project Work",
+  "Business Cards",
+  "Brochures",
+  "Magazine",
+  "Invitations Cards",
+  "Letter Head",
+  "3D Signboards",
+  "Outdoor Funeral Posters",
+  "Funeral Announcement Brochures & Order of Service Booklets",
+  "Academic Project Work & Thesis Hardbinding",
+  "Student Lecture Handouts & Course Slides",
+  "Weekly Church Bulletins & Sunday Program Sheets",
+  "Large Vinyl Funeral Banners & Street Signs",
+  "Business Cards (traders, enterprise owners, civil servants)",
+  "Crusade, Convention & Church Event Banners",
+  "Duplicate/Triplicate Receipt & Invoice Carbon Books",
+  "Class Assignments & Exam Photocopy Sets",
+  "Adhesive Product Labels & Stickers",
+  "Custom Event Souvenirs"
+];
+
+const searchInput = document.getElementById('product-search');
+const catalogGrid = document.getElementById('catalog-grid');
+const universalForm = document.getElementById('universal-order-form');
+const productTitle = document.getElementById('selected-product-title');
+
+// Calculator elements
+const genericSizeInput = document.getElementById('generic-size');
+const calculatorInputs = document.getElementById('calculator-inputs');
+const priceContainer = document.getElementById('dynamic-price-container');
+const priceDisplay = document.getElementById('calculated-price');
+const calcLength = document.getElementById('calc-length');
+const calcWidth = document.getElementById('calc-width');
+const calcUnit = document.getElementById('calc-unit');
+
+function calculatePrice() {
+  const titleText = productTitle.textContent.toLowerCase();
+  const isEnvelope = titleText.includes('envelope');
+  const isInvitation = titleText.includes('invitation');
+  
+  if (isEnvelope) {
+    const quantity = parseInt(document.getElementById('universal-qty').value) || 0;
+    const hasDesign = document.getElementById('env-has-design').value;
+    const printType = document.getElementById('env-print-type').value;
+    
+    let price = 0;
+    if (quantity > 0) {
+      const designFee = hasDesign === 'no' ? 35 : 0;
+      const unitPrice = printType === 'colored' ? 2 : 1;
+      price = designFee + (quantity * unitPrice);
+    }
+    priceDisplay.textContent = price.toFixed(2);
+    return;
+  }
+  
+  if (isInvitation) {
+    const quantity = parseInt(document.getElementById('universal-qty').value) || 0;
+    const hasDesign = document.getElementById('inv-has-design').value;
+    const invSize = document.getElementById('inv-size').value;
+    
+    let price = 0;
+    if (quantity > 0) {
+      const designFee = hasDesign === 'no' ? 45 : 0;
+      let unitPrice = 0;
+      if (invSize === 'a4-booklet') unitPrice = 7;
+      else if (invSize === 'a5') unitPrice = 4;
+      else if (invSize === '4x8') unitPrice = 3;
+      
+      price = designFee + (quantity * unitPrice);
+    }
+    priceDisplay.textContent = price.toFixed(2);
+    return;
+  }
+
+  const isTshirt = titleText.includes('t-shirt') || titleText.includes('jersey') || titleText.includes('lacoste');
+  
+  if (isTshirt) {
+    const quantity = parseInt(document.getElementById('universal-qty').value) || 0;
+    const type = document.getElementById('tshirt-type').value;
+    
+    let price = 0;
+    if (quantity > 0) {
+      let unitPrice = 0;
+      if (type === 'cotton') unitPrice = 60;
+      else if (type === 'jersey') unitPrice = 50;
+      else if (type === 'lacoste') unitPrice = 70;
+      
+      price = quantity * unitPrice;
+      if (quantity >= 50) {
+        price = price * 0.85; // 15% discount
+      }
+    }
+    priceDisplay.textContent = price.toFixed(2);
+    return;
+  }
+
+  const isPoster = titleText.includes('poster');
+  const isFrame = titleText.includes('frame');
+
+  if (isFrame) {
+    const quantity = parseInt(document.getElementById('universal-qty').value) || 0;
+    const size = document.getElementById('frame-size').value;
+    
+    if (size !== 'custom') {
+      let price = 0;
+      if (quantity > 0) {
+        let unitPrice = 0;
+        if (size === 'a4') unitPrice = 70.00;
+        else if (size === 'a3') unitPrice = 120.00;
+        else if (size === 'a2') unitPrice = 180.00;
+        price = quantity * unitPrice;
+      }
+      priceDisplay.textContent = price.toFixed(2);
+      return;
+    }
+  }
+
+  if (isPoster) {
+    const quantity = parseInt(document.getElementById('universal-qty').value) || 0;
+    const size = document.getElementById('poster-size').value;
+    const hasDesign = document.getElementById('poster-has-design').value;
+    const designFee = hasDesign === 'no' ? 90 : 0;
+    
+    if (size !== 'custom') {
+      let price = 0;
+      if (quantity > 0) {
+        let unitPrice = 0;
+        if (size === 'a4') unitPrice = 2.50;
+        else if (size === 'a3') unitPrice = 5.00;
+        else if (size === 'a2') unitPrice = 10.00;
+        price = designFee + (quantity * unitPrice);
+      }
+      priceDisplay.textContent = price.toFixed(2);
+      return;
+    }
+  }
+
+  const length = parseFloat(calcLength.value) || 0;
+  const width = parseFloat(calcWidth.value) || 0;
+  const unit = calcUnit.value;
+  const qty = parseInt(document.getElementById('universal-qty').value) || 1;
+  
+  let areaSqFt = 0;
+  if (unit === 'ft') {
+    areaSqFt = length * width;
+  } else if (unit === 'in') {
+    areaSqFt = (length * width) / 144;
+  }
+  
+  let pricePerSqFt = 4.5;
+  if (isFrame) pricePerSqFt = 140;
+  
+  let price = (areaSqFt * pricePerSqFt) * qty;
+  
+  if (isPoster) {
+    const hasDesign = document.getElementById('poster-has-design').value;
+    const designFee = hasDesign === 'no' ? 90 : 0;
+    price += designFee;
+  }
+  
+  priceDisplay.textContent = price.toFixed(2);
+}
+
+if(calcLength) {
+    [calcLength, calcWidth, calcUnit].forEach(el => {
+      if(el) el.addEventListener('input', calculatePrice);
+    });
+}
+
+function showOrderForm(productName) {
+  productTitle.textContent = `Order: ${productName}`;
+  universalForm.style.display = 'block';
+  
+  const nameLower = productName.toLowerCase();
+  const needsCalculator = nameLower.includes('banner') || nameLower.includes('sticker');
+  const isEnvelope = nameLower.includes('envelope');
+  const isInvitation = nameLower.includes('invitation');
+  const isTshirt = nameLower.includes('t-shirt') || nameLower.includes('jersey') || nameLower.includes('lacoste');
+  const isPoster = nameLower.includes('poster');
+  const isFrame = nameLower.includes('frame');
+  const envOptions = document.getElementById('envelopes-options');
+  const invOptions = document.getElementById('invitation-options');
+  const tshirtOptions = document.getElementById('tshirt-options');
+  const posterOptions = document.getElementById('poster-options');
+  const frameOptions = document.getElementById('frame-options');
+  const sizeWrapper = document.getElementById('size-dimension-wrapper');
+  
+  // Reset fields
+  calcLength.value = '';
+  calcWidth.value = '';
+  document.getElementById('universal-qty').value = '';
+  
+  document.getElementById('env-has-design').value = 'yes';
+  toggleEnvDesignOptions();
+  
+  document.getElementById('inv-has-design').value = 'yes';
+  document.getElementById('inv-size').value = 'a4-booklet';
+  toggleInvDesignOptions();
+  
+  document.getElementById('tshirt-type').value = 'cotton';
+  document.getElementById('tshirt-demographic').value = 'adult';
+  document.getElementById('tshirt-size').value = 'M';
+  
+  document.getElementById('poster-size').value = 'a4';
+  togglePosterOptions();
+  
+  document.getElementById('poster-has-design').value = 'yes';
+  togglePosterDesignOptions();
+  
+  document.getElementById('frame-size').value = 'a4';
+  toggleFrameOptions();
+  
+  priceDisplay.textContent = '0.00';
+  
+  if (isEnvelope) {
+    envOptions.style.display = 'block';
+    invOptions.style.display = 'none';
+    tshirtOptions.style.display = 'none';
+    posterOptions.style.display = 'none';
+    frameOptions.style.display = 'none';
+    sizeWrapper.style.display = 'none';
+    priceContainer.style.display = 'block';
+  } else if (isInvitation) {
+    envOptions.style.display = 'none';
+    invOptions.style.display = 'block';
+    tshirtOptions.style.display = 'none';
+    posterOptions.style.display = 'none';
+    frameOptions.style.display = 'none';
+    sizeWrapper.style.display = 'none';
+    priceContainer.style.display = 'block';
+  } else if (isTshirt) {
+    envOptions.style.display = 'none';
+    invOptions.style.display = 'none';
+    tshirtOptions.style.display = 'block';
+    posterOptions.style.display = 'none';
+    frameOptions.style.display = 'none';
+    sizeWrapper.style.display = 'none';
+    priceContainer.style.display = 'block';
+  } else if (isPoster) {
+    envOptions.style.display = 'none';
+    invOptions.style.display = 'none';
+    tshirtOptions.style.display = 'none';
+    posterOptions.style.display = 'block';
+    frameOptions.style.display = 'none';
+    priceContainer.style.display = 'block';
+  } else if (isFrame) {
+    envOptions.style.display = 'none';
+    invOptions.style.display = 'none';
+    tshirtOptions.style.display = 'none';
+    posterOptions.style.display = 'none';
+    frameOptions.style.display = 'block';
+    priceContainer.style.display = 'block';
+  } else if (needsCalculator) {
+    envOptions.style.display = 'none';
+    invOptions.style.display = 'none';
+    tshirtOptions.style.display = 'none';
+    posterOptions.style.display = 'none';
+    frameOptions.style.display = 'none';
+    sizeWrapper.style.display = 'block';
+    genericSizeInput.style.display = 'none';
+    calculatorInputs.style.display = 'block';
+    priceContainer.style.display = 'block';
+  } else {
+    envOptions.style.display = 'none';
+    invOptions.style.display = 'none';
+    tshirtOptions.style.display = 'none';
+    posterOptions.style.display = 'none';
+    frameOptions.style.display = 'none';
+    sizeWrapper.style.display = 'block';
+    genericSizeInput.style.display = 'block';
+    calculatorInputs.style.display = 'none';
+    priceContainer.style.display = 'none';
+  }
+  
+  // Smooth scroll to form
+  universalForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleCatalog() {
+  const container = document.getElementById('catalog-container');
+  const btn = document.getElementById('see-products-btn');
+  if (container.style.display === 'none') {
+    container.style.display = 'block';
+    btn.innerHTML = 'Hide Products';
+  } else {
+    container.style.display = 'none';
+    btn.innerHTML = '<img src="wp-content/themes/bbcprintz/assets/img/user_cart.png" alt="Cart" style="height: 30px; margin-right: 10px; border-radius: 4px;"> See Products';
+  }
+}
+
+function renderCatalog(filterText = '') {
+    if (!catalogGrid) return;
+    catalogGrid.innerHTML = '';
+    const val = filterText.toLowerCase();
+    
+    // Filter the products
+    const filtered = products.filter(p => p.toLowerCase().includes(val));
+    
+    if (filtered.length > 0) {
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'catalog-card';
+        
+        const title = document.createElement('h4');
+        title.innerHTML = item;
+        
+        const btn = document.createElement('button');
+        btn.className = 'btn btn--outline-blue';
+        btn.textContent = 'Order Now';
+        
+        card.appendChild(title);
+        card.appendChild(btn);
+        
+        card.addEventListener('click', () => {
+          showOrderForm(item);
+        });
+        
+        catalogGrid.appendChild(card);
+      });
+    } else {
+        catalogGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--bbc-gray-500);">No products found matching your search.</p>';
+    }
+}
+
+// Initial render
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => renderCatalog());
+} else {
+    renderCatalog();
+}
+
+if (searchInput) {
+  // When typing, filter the catalog
+  searchInput.addEventListener('input', function() {
+    renderCatalog(this.value);
+  });
+}
+
+async function submitOrder(event) {
+  event.preventDefault();
+  
+  const submitBtn = event.target.querySelector('button[type="submit"]');
+  const originalText = submitBtn.innerHTML;
+  submitBtn.innerHTML = 'Processing...';
+  submitBtn.disabled = true;
+
+  const titleText = document.getElementById('selected-product-title').textContent.toLowerCase();
+  
+  // Base Data
+  const formData = new FormData();
+  formData.append('action', 'bbc_submit_order');
+  formData.append('product_name', document.getElementById('selected-product-title').textContent);
+  formData.append('customer_name', document.getElementById('generic-name').value);
+  formData.append('customer_phone', document.getElementById('generic-phone').value);
+  formData.append('payment_network', document.getElementById('generic-network').value);
+  formData.append('quantity', document.getElementById('universal-qty').value);
+  formData.append('total_price', document.getElementById('calculated-price').textContent);
+  
+  const instructions = document.getElementById('generic-instructions');
+  if (instructions) formData.append('instructions', instructions.value);
+
+  // Extra specific data
+  const extraData = {};
+  
+  if (titleText.includes('envelope')) {
+    extraData['Envelope Size'] = document.getElementById('env-size').value;
+    extraData['Color'] = document.getElementById('env-color').value;
+  } else if (titleText.includes('invitation')) {
+    extraData['Invitation Size'] = document.getElementById('inv-size').value;
+    extraData['Orientation'] = document.getElementById('inv-orient').value;
+  } else if (titleText.includes('t-shirt') || titleText.includes('jersey') || titleText.includes('lacoste')) {
+    extraData['Material/Type'] = document.getElementById('tshirt-type').value;
+    extraData['Demographic'] = document.getElementById('tshirt-demographic').value;
+    extraData['Size'] = document.getElementById('tshirt-size').value;
+  } else if (titleText.includes('poster')) {
+    extraData['Size'] = document.getElementById('poster-size').value;
+    extraData['Has Design'] = document.getElementById('poster-has-design').value;
+  } else if (titleText.includes('frame')) {
+    extraData['Size'] = document.getElementById('frame-size').value;
+  }
+
+  // Handle generic size if visible
+  const genericSize = document.getElementById('generic-size');
+  if (genericSize && genericSize.offsetParent !== null && genericSize.value) {
+    extraData['Custom Size'] = genericSize.value;
+  }
+  
+  // Handle dimensions calculator if visible
+  const calcInputs = document.getElementById('calculator-inputs');
+  if (calcInputs && calcInputs.offsetParent !== null) {
+    const l = document.getElementById('calc-length').value;
+    const w = document.getElementById('calc-width').value;
+    const u = document.getElementById('calc-unit').value;
+    if (l && w) {
+      extraData['Dimensions'] = `${l} x ${w} ${u}`;
+    }
+  }
+
+  formData.append('extra_data', JSON.stringify(extraData));
+
+  try {
+    const response = await fetch('/wp-admin/admin-ajax.php', {
+      method: 'POST',
+      body: formData
+    });
+    const result = await response.json();
+    
+    if (result.success) {
+      alert('Order successfully placed! We will contact you shortly.');
+      event.target.reset();
+      document.getElementById('calculated-price').textContent = '0.00';
+    } else {
+      alert('Failed to place order: ' + (result.data.message || 'Unknown error'));
+    }
+  } catch (error) {
+    console.error('Error:', error);
+    alert('A network error occurred. Please try again.');
+  } finally {
+    submitBtn.innerHTML = originalText;
+    submitBtn.disabled = false;
+  }
+}
+</script>
+
+
+
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true
+  });
+</script>
+<!-- Webcam Modal for Desktop Users -->
+<div id="webcam-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center;">
+  <div style="background: white; padding: 20px; border-radius: var(--radius-md); max-width: 500px; width: 90%; text-align: center;">
+    <h3 style="margin-bottom: 15px;">Snap Photo</h3>
+    
+    <div style="position: relative; width: 100%; max-width: 400px; margin: 0 auto; background: #000; border-radius: var(--radius-sm); overflow: hidden;">
+      <video id="webcam-video" autoplay playsinline style="width: 100%; display: block;"></video>
+      <canvas id="webcam-canvas" style="display: none; width: 100%;"></canvas>
+    </div>
+    
+    <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center;">
+      <button type="button" id="btn-capture" class="btn btn--primary">Capture</button>
+      <button type="button" id="btn-retake" class="btn btn--outline-blue" style="display: none;">Retake</button>
+      <button type="button" id="btn-confirm-photo" class="btn btn--primary" style="display: none; background: #1DA851; border-color: #1DA851;">Confirm</button>
+      <button type="button" id="btn-close-webcam" class="btn btn--outline-blue" style="color: var(--bbc-red); border-color: var(--bbc-red);">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Webcam Modal Logic for All Devices
+const cameraLabel = document.querySelector('label[for="camera-capture"]');
+const cameraInput = document.getElementById('camera-capture');
+
+const webcamModal = document.getElementById('webcam-modal');
+const video = document.getElementById('webcam-video');
+const canvas = document.getElementById('webcam-canvas');
+const btnCapture = document.getElementById('btn-capture');
+const btnRetake = document.getElementById('btn-retake');
+const btnConfirm = document.getElementById('btn-confirm-photo');
+const btnClose = document.getElementById('btn-close-webcam');
+let stream = null;
+let capturedBlob = null;
+
+if (cameraLabel) {
+  cameraLabel.addEventListener('click', function(e) {
+    e.preventDefault(); 
+    openWebcam();
+  });
+}
+
+function openWebcam() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert("Camera access is blocked by your browser. Please ensure you are using a secure connection (HTTPS) or allow camera permissions. You can still use the regular 'Upload' button to attach a photo.");
+    return;
+  }
+  
+  webcamModal.style.display = 'flex';
+  
+  // Try to use the back camera on mobile devices
+  const constraints = {
+    video: { facingMode: 'environment' }
+  };
+  
+  navigator.mediaDevices.getUserMedia(constraints)
+    .then(s => {
+      stream = s;
+      video.srcObject = stream;
+      video.style.display = 'block';
+      canvas.style.display = 'none';
+      btnCapture.style.display = 'inline-flex';
+      btnRetake.style.display = 'none';
+      btnConfirm.style.display = 'none';
+    })
+    .catch(err => {
+      console.error(err);
+      // Fallback to any camera if environment camera is not found
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(s => {
+          stream = s;
+          video.srcObject = stream;
+          video.style.display = 'block';
+          canvas.style.display = 'none';
+          btnCapture.style.display = 'inline-flex';
+          btnRetake.style.display = 'none';
+          btnConfirm.style.display = 'none';
+        })
+        .catch(err2 => {
+          console.error(err2);
+          alert("Could not access webcam. Please ensure you have granted camera permissions.");
+          closeWebcam();
+        });
+    });
+}
+
+function closeWebcam() {
+  webcamModal.style.display = 'none';
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+}
+
+btnClose.addEventListener('click', closeWebcam);
+
+btnCapture.addEventListener('click', () => {
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  video.style.display = 'none';
+  canvas.style.display = 'block';
+  
+  canvas.toBlob(blob => {
+    capturedBlob = blob;
+  }, 'image/jpeg', 0.9);
+  
+  btnCapture.style.display = 'none';
+  btnRetake.style.display = 'inline-flex';
+  btnConfirm.style.display = 'inline-flex';
+});
+
+btnRetake.addEventListener('click', () => {
+  video.style.display = 'block';
+  canvas.style.display = 'none';
+  btnCapture.style.display = 'inline-flex';
+  btnRetake.style.display = 'none';
+  btnConfirm.style.display = 'none';
+  capturedBlob = null;
+});
+
+btnConfirm.addEventListener('click', () => {
+  if (capturedBlob) {
+    const file = new File([capturedBlob], "webcam-capture.jpg", { type: "image/jpeg" });
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    cameraInput.files = dt.files;
+    
+    // Manually trigger the change event to update the status text
+    const event = new Event('change');
+    cameraInput.dispatchEvent(event);
+  }
+  closeWebcam();
+});
+</script>
+<!-- FLOATING STAFF PORTAL BUTTON -->
+<a href="staff.html" style="position: fixed; bottom: 20px; left: 20px; width: 45px; height: 45px; border-radius: 50%; z-index: 99998; box-shadow: 0 3px 10px rgba(0,0,0,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center; background: #1a68f6; text-decoration: none; border: 2px solid white; transition: transform 0.2s;" title="Staff Portal" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="white"/>
+  </svg>
+</a>
+
+</body>
+</html>

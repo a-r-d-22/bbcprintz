@@ -1,0 +1,80 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: printpress_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:php8.2-apache
+    container_name: printpress_wp
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WP_PORT}:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DEBUG: ${WP_DEBUG}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', '${WP_URL}');
+        define('WP_SITEURL', '${WP_URL}');
+      # Passed through to the ExpressPay gateway (used as fallback defaults).
+      EXPRESSPAY_TESTMODE: ${EXPRESSPAY_TESTMODE}
+      EXPRESSPAY_MERCHANT_ID: ${EXPRESSPAY_MERCHANT_ID}
+      EXPRESSPAY_API_KEY: ${EXPRESSPAY_API_KEY}
+      EXPRESSPAY_BASE_URL: ${EXPRESSPAY_BASE_URL}
+    volumes:
+      - wp_data:/var/www/html
+      # Mount our custom code so edits on the host appear instantly in WordPress.
+      - ./wp-content/plugins/printpress-expresspay:/var/www/html/wp-content/plugins/printpress-expresspay
+      - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins
+      - ./wp-content/themes/bbcprintz:/var/www/html/wp-content/themes/bbcprintz
+
+  # One-shot provisioning helper. Not started by "up"; invoked by the setup script.
+  wpcli:
+    image: wordpress:cli-php8.2
+    container_name: printpress_wpcli
+    profiles: ["tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WP_URL: ${WP_URL}
+      WP_TITLE: ${WP_TITLE}
+      WP_ADMIN_USER: ${WP_ADMIN_USER}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD}
+      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL}
+      EXPRESSPAY_TESTMODE: ${EXPRESSPAY_TESTMODE}
+      EXPRESSPAY_MERCHANT_ID: ${EXPRESSPAY_MERCHANT_ID}
+      EXPRESSPAY_API_KEY: ${EXPRESSPAY_API_KEY}
+      EXPRESSPAY_BASE_URL: ${EXPRESSPAY_BASE_URL}
+    volumes:
+      - wp_data:/var/www/html
+      - ./wp-content/plugins/printpress-expresspay:/var/www/html/wp-content/plugins/printpress-expresspay
+      - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins
+      - ./wp-content/themes/bbcprintz:/var/www/html/wp-content/themes/bbcprintz
+      - ./scripts:/scripts
+
+volumes:
+  db_data:
+  wp_data:

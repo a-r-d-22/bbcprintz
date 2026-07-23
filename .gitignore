@@ -1,0 +1,15 @@
+# Env & secrets
+.env
+
+# Local no-Docker stack (portable PHP + MariaDB + WordPress site)
+.localstack/
+site/
+dl/
+
+# WordPress runtime (managed by Docker volumes, not committed)
+wp-core/
+uploads/
+
+# OS / editor
+.DS_Store
+Thumbs.db
