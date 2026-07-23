@@ -1,0 +1,23 @@
+{
+  "name": "printpress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PrintPress - Ghana printing press website with services, bookings, delivery and ExpressPay payments",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^16.2.10",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "zustand": "5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "postcss": "8.5.1",
+    "tailwindcss": "^4.3.3"
+  }
+}

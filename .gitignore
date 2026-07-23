@@ -1,15 +1,30 @@
-# Env & secrets
-.env
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
 
-# Local no-Docker stack (portable PHP + MariaDB + WordPress site)
-.localstack/
-site/
-dl/
+# next.js
+/.next/
+/out/
 
-# WordPress runtime (managed by Docker volumes, not committed)
-wp-core/
-uploads/
+# production
+/build
 
-# OS / editor
+# misc
 .DS_Store
-Thumbs.db
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env
+.env*.local
+
+# data (demo order store)
+/data/orders.json
+
+# vercel
+.vercel

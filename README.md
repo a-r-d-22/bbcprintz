@@ -1,144 +1,124 @@
-# B.B.C PRINTZ — WordPress + WooCommerce (Docker)
+# PrintPress Ghana 🖨️
 
-A full printing-press online store for **B.B.C PRINTZ** (Sunyani–Berekum Rd,
-Catholic University Road, Fiapre) built on **WordPress + WooCommerce**, running in
-**Docker**, configured for **Ghana (GHS)**, with:
+A fully functional printing-press website for Ghana: browse print services, configure
+& order them, request bookings/quotes, choose delivery or pickup, pay securely with
+**ExpressPay** (cards + mobile money), and track orders. Includes an admin dashboard.
 
-- 🖨️ Print-service products (business cards, flyers, banners, booklets, stickers, T-shirts)
-- 📅 **Bookings** — a preferred date/time field on checkout, saved to each order
-- 🚚 **Delivery** — Ghana shipping zones (Bono Region local, Greater Accra, Kumasi, Takoradi, rest of Ghana) + free shop pickup
-- 💳 **Payments** — a custom **ExpressPay** gateway (cards + MTN/Telecel/AirtelTigo mobile money) with a **test/simulation mode** so you can try the whole flow before adding a real merchant account
-- 🎨 **Custom Theme** — branded with B.B.C PRINTZ logo colours (Royal Blue, Red, Navy)
+Built with **Next.js (App Router)** + **Tailwind CSS**. Prices in **GHS**.
 
-Everything (WordPress, MySQL, WooCommerce, products, delivery zones, the payment
-gateway) is provisioned automatically.
+Currently runs in **TEST / DEMO mode** with a built-in mock ExpressPay simulator, so
+you can test the entire flow without a real merchant account. Add your real ExpressPay
+keys later to go live.
 
 ---
 
-## Prerequisites
+## Features
 
-1. **Docker Desktop** installed and running — https://www.docker.com/products/docker-desktop/
-   - On Windows this needs WSL2 (Docker Desktop sets this up for you).
-
-That's the only thing you install. Everything else runs inside Docker.
+- 🛍️ **Services catalog** — business cards, flyers, banners, booklets, stickers, T-shirts
+- ⚙️ **Configurable options** — quantity, size, finish, etc. with live price calculation
+- 🛒 **Cart** — persists in the browser (localStorage)
+- 📅 **Bookings** — pick a preferred date/time, or request a custom quote
+- 🚚 **Delivery** — pickup or nationwide delivery zones with fees & ETAs
+- 💳 **Payments** — ExpressPay (cards + MTN/Telecel/AirtelTigo mobile money)
+- 🔎 **Order tracking** — customers look up orders by ID
+- 🛠️ **Admin dashboard** — view orders, update status (`/admin`)
 
 ---
 
-## Quick start (Windows)
+## Getting started
 
-From this folder (`printpress-wp`):
+> Requires Node.js 18+ (you have v24). On Windows PowerShell, use `npm.cmd` if `npm` is blocked.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
+# 1. Install dependencies
+npm.cmd install
+
+# 2. Create your local env file
+Copy-Item .env.example .env.local
+
+# 3. Run the dev server
+npm.cmd run dev
 ```
 
-This will:
-1. Start MySQL + WordPress containers
-2. Install WordPress and WooCommerce
-3. Set the store to Ghana / GHS
-4. Create all print products
-5. Configure delivery zones + pickup
-6. Activate the ExpressPay gateway (in test mode)
+Then open http://localhost:3000
 
-When it finishes, open:
-
-- **Store:** http://localhost:8080
-- **Shop:** http://localhost:8080/shop
-- **Admin:** http://localhost:8080/wp-admin — user `admin`, password `admin12345`
-
-### Manual start (any OS)
-
-```bash
-cp .env.example .env            # (Windows: Copy-Item .env.example .env)
-docker compose up -d db wordpress
-docker compose --profile tools run --rm --entrypoint sh wpcli /scripts/setup.sh
-```
+### Try the flow (test mode)
+1. Go to **Services** → pick one → configure → **Buy now**
+2. Fill checkout (details, delivery, booking date) → **Pay**
+3. On the **ExpressPay Sandbox** page, click **Pay now (simulate success)**
+4. You land on the **order confirmation** page with a tracking status
+5. Visit **/admin** (password `admin123`) to manage the order
+6. Use **Track Order** with your `PP-...` ID anytime
 
 ---
 
-## Test the full flow (no real money)
+## Going live (real payments)
 
-1. Go to **/shop**, add a print service to the cart, and check out.
-2. Fill in your details and pick a **booking date** and **delivery zone**.
-3. Choose **Card / Mobile Money (ExpressPay)** and place the order.
-4. You'll land on a **simulated ExpressPay page** — click **Pay now (simulate success)**.
-5. The order is marked paid; view it under **WooCommerce → Orders** in wp-admin.
-
-The booking date and delivery zone appear on the order in the admin.
-
----
-
-## Going live with real ExpressPay
-
-1. Get your **Merchant ID** and **API key** from https://expresspaygh.com.
-2. Edit `.env`:
+1. Register a merchant account at **https://expresspaygh.com** and get your
+   `merchant-id` and `api-key`.
+2. In `.env.local` set:
    ```
-   EXPRESSPAY_TESTMODE=no
+   PAYMENT_MODE=live
    EXPRESSPAY_MERCHANT_ID=your_real_id
    EXPRESSPAY_API_KEY=your_real_key
-   EXPRESSPAY_BASE_URL=https://expresspaygh.com/api/    # or sandbox URL to test first
+   EXPRESSPAY_BASE_URL=https://expresspaygh.com/api/
+   NEXT_PUBLIC_SITE_URL=https://your-live-domain.com
+   ADMIN_PASSWORD=something_strong
    ```
-   (You can also set these in **WooCommerce → Settings → Payments → ExpressPay**;
-   settings entered there override `.env`.)
-3. Restart: `docker compose up -d`
-4. **Important:** ExpressPay must be able to reach your callback URL over the public
-   internet:
-   ```
-   https://YOUR-DOMAIN/?wc-api=printpress_expresspay
-   ```
-   `localhost` will not work for live payments — deploy to a public host (or use a
-   tunnel like ngrok/Cloudflare Tunnel for testing) and set `WP_URL` accordingly.
+   > As soon as real credentials are present, the app automatically switches from the
+   > mock simulator to the real ExpressPay API. Use the sandbox URL
+   > (`https://sandbox.expresspaygh.com/api/`) with sandbox credentials to test first.
+3. Make sure your live site is reachable over HTTPS so ExpressPay can call:
+   - Webhook (server): `/api/payments/expresspay/webhook`
+   - Return (browser): `/api/payments/expresspay/return`
+4. Deploy (e.g. **Vercel**): `npm.cmd run build` then host it.
 
----
-
-## Common commands
-
-```bash
-docker compose ps                 # container status
-docker compose logs -f wordpress  # WordPress logs
-docker compose down               # stop (keeps data)
-docker compose down -v            # stop and DELETE all data (fresh start)
-
-# Re-run provisioning (safe/idempotent):
-docker compose --profile tools run --rm --entrypoint sh wpcli /scripts/setup.sh
-
-# Open a WP-CLI shell:
-docker compose --profile tools run --rm wpcli wp --info
-```
+### Important production note
+The demo stores orders in a JSON file at `data/orders.json`. This is fine for local
+testing but **not** for production (it won't work on serverless/Vercel and doesn't
+scale). Replace `src/lib/orderStore.js` with a real database
+(Postgres/Supabase/MySQL/MongoDB). All order reads/writes go through that one file, so
+it's a contained change.
 
 ---
 
 ## Project structure
 
 ```
-printpress-wp/
-  docker-compose.yml        WordPress + MySQL + WP-CLI services
-  .env.example / .env       Configuration (DB, site, ExpressPay)
-  setup.ps1                 One-command Windows setup
-  scripts/
-    setup.sh                Installs WP + WooCommerce, runs provisioning
-    provision.php           GHS currency, products, delivery zones, gateway
-  wp-content/
-    plugins/printpress-expresspay/
-      printpress-expresspay.php                     Plugin bootstrap
-      includes/class-wc-gateway-printpress-expresspay.php   ExpressPay gateway
-    mu-plugins/
-      printpress-bookings.php                        Booking date/time on checkout
+src/
+  app/
+    page.js                    Home
+    services/                  Catalog + service detail
+    cart/                      Cart
+    checkout/                  Checkout (customer, delivery, booking, pay)
+    booking/                   Standalone booking / quote request
+    order/[id]/                Order confirmation + tracking view
+    track/                     Look up order by ID
+    admin/                     Admin dashboard
+    pay/mock/                  Mock ExpressPay page (test mode only)
+    api/
+      checkout/                Creates order + initiates payment
+      bookings/                Creates a booking/quote
+      orders/[id]/             Public order lookup
+      admin/orders/            Admin list + status update
+      payments/
+        mock/confirm/          Confirms a simulated payment
+        expresspay/return/     Real ExpressPay browser return
+        expresspay/webhook/    Real ExpressPay server webhook
+  components/                  Header, Footer, forms, etc.
+  lib/
+    catalog.js                 Services + pricing
+    delivery.js                Delivery zones
+    cartStore.js               Cart state (zustand)
+    orderStore.js              Order persistence (swap for a DB in prod)
+    expresspay.js              ExpressPay integration + mock fallback
 ```
-
-WordPress core, uploads and the database live in Docker volumes (`wp_data`, `db_data`),
-so they persist across restarts. Your custom code (gateway + bookings) is mounted from
-this folder, so you can edit it and see changes immediately.
 
 ---
 
-## Notes
+## Notes on payment providers
 
-- **Mobile money:** In Ghana, mobile money (MTN MoMo, Telecel Cash, AirtelTigo Money) is
-  collected through aggregators like ExpressPay, which this gateway uses. M-Pesa is a
-  Kenyan service and is not available in Ghana, so it is intentionally not included.
-- **Product options** (quantity, finish, size, etc.) are described per product and
-  confirmed with the customer after ordering. If you want fully self-service option
-  pricing, these can be upgraded to WooCommerce *variable products* — ask and I can add
-  that.
-- Change the admin password immediately for any non-local use.
+- **M-Pesa** is a Kenyan (Safaricom) service and is **not** available in Ghana. In
+  Ghana, mobile money (MTN MoMo, Telecel Cash, AirtelTigo Money) is collected through
+  aggregators like **ExpressPay**, which this site uses. So ExpressPay alone covers
+  both cards and mobile money.
