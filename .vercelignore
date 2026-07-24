@@ -1,0 +1,12 @@
+.git
+.gitignore
+node_modules
+README.md
+.env.example
+.env.local
+.env
+docker-compose.yml
+setup.ps1
+stop-local.ps1
+run-local.ps1
+circle.py
