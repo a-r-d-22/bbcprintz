@@ -1,8 +1,8 @@
 {
-  "name": "printpress",
+  "name": "bbcprintz",
   "version": "1.0.0",
+  "description": "B.B.C PRINTZ - Premium Printing Services",
   "private": true,
-  "description": "PrintPress - Ghana printing press website with services, bookings, delivery and ExpressPay payments",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,14 +10,12 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "next": "^16.2.10",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "zustand": "5.0.3"
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "next": "^14.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "postcss": "8.5.1",
-    "tailwindcss": "^4.3.3"
+    "eslint": "^8.50.0",
+    "eslint-config-next": "^14.0.0"
   }
 }

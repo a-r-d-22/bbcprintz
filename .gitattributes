@@ -1,3 +1,5 @@
-# Shell scripts must use LF line endings or they fail inside Linux containers.
-*.sh text eol=lf
-scripts/* text eol=lf
+* text=auto
+*.css text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.json text eol=lf
